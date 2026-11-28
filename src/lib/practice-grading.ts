@@ -122,7 +122,7 @@ export function validatePracticeBank(lesson: { content: Record<string, Block[]>;
       "eq-check", "eq-warmup", "eq-boxes-addsub", "eq-boxes-muldiv", "eq-mental", "eq-axc",
       "pg-unit-launch", "pg-identify", "pg-sym-proof", "pg-check-props", "pg-center-g", "pg-coord",
       "area-cutpaste", "area-units", "area-heights", "area-worked", "area-ratios", "area-train",
-      "pl-warmup", "pl-angle-types", "pl-transversal", "pl-angle-a", "pl-train-1", "pl-train-2", "pl-train-3",
+      "quad-fields", "pl-warmup", "pl-angle-types", "pl-transversal", "pl-angle-a", "pl-train-1", "pl-train-2", "pl-train-3",
     ].includes(definition.view.kind)) throw new Error("طريقة تفاعل غير معروفة.");
     if (!definition.view.title?.trim() || !definition.view.instruction?.trim() || !definition.view.fields?.length) throw new Error("بيانات المهمة ناقصة.");
     if (definition.view.fields.some(field => !/^[a-z][a-zA-Z0-9]{0,39}$/.test(field.key) || ["constructor", "prototype"].includes(field.key) || !field.label.trim())) throw new Error("اسم حقل غير صالح.");
@@ -189,6 +189,7 @@ export function validatePracticeBank(lesson: { content: Record<string, Block[]>;
       "area-worked": ["area", "formula2", "cd"],
       "area-ratios": ["r1", "r2", "r3"],
       "area-train": ["a", "b", "c", "d"],
+      "quad-fields": ["answer"],
       "pl-warmup": ["sum1", "collinear", "sum2", "perp"],
       "pl-angle-types": ["comp58", "supp120", "vertPair", "adjRay"],
       "pl-transversal": ["altInt", "altExt", "corr", "converseRule"],

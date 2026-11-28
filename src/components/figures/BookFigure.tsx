@@ -1,3 +1,5 @@
+import QuadrilateralFigure from "@/components/figures/QuadrilateralFigure";
+import { QUAD_FIGURE_KINDS, type QuadFigureKind } from "@/lib/quadrilateral-classification";
 import NaturalBookFigure from "@/components/figures/NaturalNumberFigures";
 import IntegerBookFigure from "@/components/figures/IntegerFigures";
 import IntegersMulDivBookFigure from "@/components/figures/IntegersMulDivFigures";
@@ -21,9 +23,10 @@ import { PARALLELOGRAM_FIGURE_KINDS, type ParallelogramFigureKind } from "@/lib/
 import { AREA_FIGURE_KINDS, type AreaFigureKind } from "@/lib/parallelogram-area";
 import { PARALLEL_FIGURE_KINDS, type ParallelFigureKind } from "@/lib/parallel-lines-transversal";
 
-export type BookFigureKind = NaturalFigureKind | IntegerFigureKind | IntegersMulDivFigureKind | RationalFigureKind | OperationsFigureKind | CoordinateFigureKind | AlgebraFigureKind | EquationsFigureKind | ParallelogramFigureKind | AreaFigureKind | ParallelFigureKind;
+export type BookFigureKind = NaturalFigureKind | IntegerFigureKind | IntegersMulDivFigureKind | RationalFigureKind | OperationsFigureKind | CoordinateFigureKind | AlgebraFigureKind | EquationsFigureKind | ParallelogramFigureKind | AreaFigureKind | ParallelFigureKind | QuadFigureKind;
 
-export default function BookFigure({ figure }: { figure: BookFigureKind }) {
+export default function BookFigure({ figure, neutral }: { figure: BookFigureKind; neutral?: boolean }) {
+  if ((QUAD_FIGURE_KINDS as readonly string[]).includes(figure)) return <QuadrilateralFigure kind={figure as QuadFigureKind} neutral={neutral}/>;
   if ((PARALLELOGRAM_FIGURE_KINDS as readonly string[]).includes(figure)) {
     return <ParallelogramBookFigure kind={figure as ParallelogramFigureKind} />;
   }

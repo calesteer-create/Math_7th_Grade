@@ -13,7 +13,7 @@ type Props = {
   disabled: boolean;
 };
 
-function FieldRow({
+export function FieldRow({
   field,
   index,
   value,

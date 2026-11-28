@@ -212,16 +212,24 @@
       "unitId": 3,
       "order": 4,
       "title": "الانتقال من الشكل الرباعي إلى متوازي الأضلاع",
-      "sourcePage": 49,
-      "status": "pending"
+      "sourcePage": 55,
+      "status": "published",
+      "key": "parallelogram-tests",
+      "contentRef": "lesson-12.json",
+      "assessmentRef": "assessments/parallelogram-tests.json",
+      "practiceRef": "practice/parallelogram-tests.json"
     },
     {
       "id": 13,
       "unitId": 3,
       "order": 5,
       "title": "حالات خاصة: مستطيل، معين، مربع",
-      "sourcePage": 55,
-      "status": "pending"
+      "sourcePage": 59,
+      "status": "published",
+      "key": "special-parallelograms",
+      "contentRef": "lesson-13.json",
+      "assessmentRef": "assessments/special-parallelograms.json",
+      "practiceRef": "practice/special-parallelograms.json"
     },
     {
       "id": 14,
