@@ -57,6 +57,8 @@ const indexes = (): LessonPackageIndexes => ({
     "lesson-8.json": structuredClone(lessonEight),
     "lesson-9.json": structuredClone(lessonNine),
     "lesson-10.json": structuredClone(lessonTen),
+    "lesson-12.json": readJson("src/content/lesson-12.json"),
+    "lesson-13.json": readJson("src/content/lesson-13.json"),
     "lesson-11.json": structuredClone(lessonEleven),
   },
   assessments: {
@@ -70,6 +72,8 @@ const indexes = (): LessonPackageIndexes => ({
     "assessments/solving-equations.json": structuredClone(assessmentEight),
     "assessments/parallelogram-symmetry.json": structuredClone(assessmentNine),
     "assessments/parallelogram-area.json": structuredClone(assessmentTen),
+    "assessments/parallelogram-tests.json": readJson("src/content/assessments/parallelogram-tests.json"),
+    "assessments/special-parallelograms.json": readJson("src/content/assessments/special-parallelograms.json"),
     "assessments/parallel-lines-transversal.json": structuredClone(assessmentEleven),
   },
   practices: {
@@ -83,6 +87,8 @@ const indexes = (): LessonPackageIndexes => ({
     "practice/solving-equations.json": structuredClone(practiceEight),
     "practice/parallelogram-symmetry.json": structuredClone(practiceNine),
     "practice/parallelogram-area.json": structuredClone(practiceTen),
+    "practice/parallelogram-tests.json": readJson("src/content/practice/parallelogram-tests.json"),
+    "practice/special-parallelograms.json": readJson("src/content/practice/special-parallelograms.json"),
     "practice/parallel-lines-transversal.json": structuredClone(practiceEleven),
   },
 });
@@ -109,11 +115,11 @@ function expectValidatorFailure(mutate: (indexesValue: LessonPackageIndexes) => 
 
 const byId = (source: LessonRegistry) => Object.fromEntries(source.lessons.map(lesson => [lesson.id, [lesson.unitId, lesson.order, lesson.title, lesson.status === "published" ? lesson.key : null]]));
 
-test("السجل الحالي: 8 وحدات و33 درسًا، والدروس الأحد عشر الأولى منشورة", () => {
+test("السجل الحالي: 8 وحدات و33 درسًا، والدروس الثلاثة عشر الأولى منشورة", () => {
   assert.equal(LESSON_REGISTRY.units.length, 8);
   assert.equal(LESSON_REGISTRY.lessons.length, 33);
   assert.deepEqual(LESSON_REGISTRY.lessons.map(lesson => lesson.id), Array.from({ length: 33 }, (_, i) => i + 1));
-  assert.deepEqual(publishedLessons(LESSON_REGISTRY).map(lesson => lesson.id), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]);
+  assert.deepEqual(publishedLessons(LESSON_REGISTRY).map(lesson => lesson.id), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]);
   const [firstPublished, secondPublished, thirdPublished, fourthPublished, fifthPublished, sixthPublished, seventhPublished, eighthPublished, ninthPublished, tenthPublished, eleventhPublished] = publishedLessons(LESSON_REGISTRY);
   assert.equal(firstPublished.key, "natural-numbers");
   assert.equal(firstPublished.contentRef, "lesson-1.json");
@@ -177,7 +183,7 @@ test("السجل الحالي: 8 وحدات و33 درسًا، والدروس ا�
 
 test("معرّفات الدروس الحالية وروابطها ثابتة ومطابقة لحزمها", () => {
   const packages = validateLessonPackages(LESSON_REGISTRY, indexes());
-  assert.equal(packages.length, 11);
+  assert.equal(packages.length, 13);
   const [first, second, third, fourth, fifth, sixth, seventh, eighth, ninth, tenth, eleventh] = packages;
   assert.equal(first.entry.id, 1);
   assert.equal(first.content.lessonId, 1);
@@ -320,7 +326,7 @@ test("إضافة درس تجريبي اصطناعي لا تغيّر معرّفا
   assert.equal(findLesson(after, 8)?.title, "حل المعادلات");
   assert.equal(findLesson(after, 34)?.status, "pending");
   // الصفحات المنشورة لا تتغير من وجود درس إضافي.
-  assert.deepEqual(publishedLessons(after).map(lesson => lesson.id), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]);
+  assert.deepEqual(publishedLessons(after).map(lesson => lesson.id), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]);
 });
 
 test("تغيير ترتيب الدروس أو قائمتها لا يغيّر هوية أي درس", () => {
@@ -329,7 +335,7 @@ test("تغيير ترتيب الدروس أو قائمتها لا يغيّر ه�
   shuffled.lessons.reverse();
   assert.doesNotThrow(() => validateLessonRegistry(shuffled));
   assert.deepEqual(byId(shuffled), byId(before));
-  assert.deepEqual(publishedLessons(shuffled).map(lesson => lesson.id).sort((a, b) => a - b), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]);
+  assert.deepEqual(publishedLessons(shuffled).map(lesson => lesson.id).sort((a, b) => a - b), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]);
 
   const swapped = registry();
   const first = swapped.lessons.find(lesson => lesson.id === 2)!;
@@ -444,7 +450,7 @@ test("نوع كتلة أو قيمة تعداد مجهولة تُرفض ولا ت
 test("درس ناقص أو غير مكتمل لا يُنشر ولا يُفهرس", () => {
   // درس يحمل مراجع محتوى لكن حالته «قيد الإعداد» يُرفض في السجل نفسه.
   const premature = registry();
-  const pending = premature.lessons.find(lesson => lesson.id === 12)! as unknown as Record<string, unknown>;
+  const pending = premature.lessons.find(lesson => lesson.id === 14)! as unknown as Record<string, unknown>;
   pending.key = "half-built";
   pending.contentRef = "lesson-1.json";
   pending.assessmentRef = "assessments/natural-numbers.json";
@@ -472,9 +478,11 @@ test("درس ناقص أو غير مكتمل لا يُنشر ولا يُفهرس
     "lessons/9/index.html", "quizzes/lesson/9/index.html",
     "lessons/10/index.html", "quizzes/lesson/10/index.html",
     "lessons/11/index.html", "quizzes/lesson/11/index.html",
+    "lessons/12/index.html", "quizzes/lesson/12/index.html",
+    "lessons/13/index.html", "quizzes/lesson/13/index.html",
   ]);
   const unpublished = LESSON_REGISTRY.lessons.filter(lesson => lesson.status !== "published");
-  assert.equal(unpublished.length, 22);
+  assert.equal(unpublished.length, 20);
   for (const lesson of unpublished) {
     assert.equal("key" in lesson, false);
     assert.equal("assessmentRef" in lesson, false);

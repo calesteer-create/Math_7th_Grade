@@ -1,3 +1,4 @@
+import QuadrilateralStudio from "@/components/QuadrilateralStudio";
 import type { ReactNode } from "react";
 import { AlertTriangle, BookOpen, CheckCircle2, Compass, FlaskConical, Lightbulb, ListChecks, PencilLine, Shapes, Sparkles } from "lucide-react";
 import TeX from "@/components/TeX";
@@ -72,6 +73,7 @@ export function BlockRenderer({ block, lessonId }: { block: Block; lessonId?: nu
     case "parallelogramStudio": return <div className="space-y-3">{origin === "supplement" && <ExtraExplanationLabel/>}<ParallelogramStudio mode={block.mode}/></div>;
     case "parallelogramAreaStudio": return <div className="space-y-3">{origin === "supplement" && <ExtraExplanationLabel/>}<ParallelogramAreaStudio mode={block.mode}/></div>;
     case "parallelLinesStudio": return <div className="space-y-3">{origin === "supplement" && <ExtraExplanationLabel/>}<ParallelLinesStudio mode={block.mode}/></div>;
+    case "quadrilateralStudio": return <QuadrilateralStudio mode={block.mode}/>;
     case "bookFigure": return <BookFigure figure={block.figure}/>;
   }
 }

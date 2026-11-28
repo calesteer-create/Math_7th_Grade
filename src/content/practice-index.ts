@@ -1,3 +1,5 @@
+import quadrilateral13 from "@/content/practice/special-parallelograms.json";
+import quadrilateral12 from "@/content/practice/parallelogram-tests.json";
 import naturalNumbersPractice from "@/content/practice/natural-numbers.json";
 import integersAddSubPractice from "@/content/practice/integers-add-sub.json";
 import integersMulDivPractice from "@/content/practice/integers-mul-div.json";
@@ -23,4 +25,6 @@ export const PRACTICE_INDEX: Record<string, unknown> = {
   "practice/parallelogram-symmetry.json": parallelogramSymmetryPractice,
   "practice/parallelogram-area.json": parallelogramAreaPractice,
   "practice/parallel-lines-transversal.json": parallelLinesTransversalPractice,
+  "practice/parallelogram-tests.json": quadrilateral12,
+  "practice/special-parallelograms.json": quadrilateral13,
 };

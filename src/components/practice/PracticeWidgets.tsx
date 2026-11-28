@@ -13,7 +13,7 @@ import AlgebraPracticeWidgets from "@/components/practice/AlgebraPracticeWidgets
 import EquationsPracticeWidgets from "@/components/practice/EquationsPracticeWidgets";
 import ParallelogramPracticeWidgets from "@/components/practice/ParallelogramPracticeWidgets";
 import ParallelogramAreaPracticeWidgets from "@/components/practice/ParallelogramAreaPracticeWidgets";
-import ParallelLinesPracticeWidgets from "@/components/practice/ParallelLinesPracticeWidgets";
+import ParallelLinesPracticeWidgets, { FieldRow } from "@/components/practice/ParallelLinesPracticeWidgets";
 import TeX from "@/components/TeX";
 import { latinDigits, type PracticeField, type PracticeView } from "@/lib/practice-types";
 
@@ -61,6 +61,7 @@ export default function PracticeWidgets(props: Props) {
   if (view.kind.startsWith("pg-")) return <ParallelogramPracticeWidgets {...props}/>;
   if (view.kind.startsWith("area-")) return <ParallelogramAreaPracticeWidgets {...props}/>;
   if (view.kind.startsWith("pl-")) return <ParallelLinesPracticeWidgets {...props}/>;
+  if (view.kind === "quad-fields") return <div className="space-y-3">{view.fields.map((field, index) => <FieldRow key={field.key} field={field} index={index} value={response[field.key] ?? ""} onChange={value => onChange(field.key, value)} disabled={disabled}/>)}</div>;
   if (view.kind === "sets") return <div className="practice-set-grid" dir="ltr">{BOOK_GROUPS.map(group => <button key={group.label} type="button" disabled={disabled} onClick={() => onChange("group", group.label)} aria-label={`اختر المجموعة ${group.label}`} aria-pressed={response.group === group.label} className={`practice-set-card ${response.group === group.label ? "is-picked" : ""}`}><span className="practice-set-letter"><TeX tex={group.label}/></span><EllipticSet dots={group.dots} label={`المجموعة ${group.label}: ${group.count} نقاط`} warmup/><span className="practice-set-caption" dir="rtl">{response.group === group.label ? "اختياري" : "هذه المجموعة؟"}</span></button>)}</div>;
   if (view.kind === "digit-choice" || view.kind === "digit-value") return <div className="space-y-5">
     <div className="practice-focus-label">ابحث عن الرقم <bdi dir="ltr">{view.focusDigit}</bdi> داخل العدد، واضغط عليه.</div>

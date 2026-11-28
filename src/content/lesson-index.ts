@@ -1,3 +1,5 @@
+import quadrilateral13 from "@/content/lesson-13.json";
+import quadrilateral12 from "@/content/lesson-12.json";
 import lessonOne from "@/content/lesson-1.json";
 import lessonTwo from "@/content/lesson-2.json";
 import lessonThree from "@/content/lesson-3.json";
@@ -24,4 +26,6 @@ export const LESSON_CONTENT_INDEX: Record<string, unknown> = {
   "lesson-9.json": lessonNine,
   "lesson-10.json": lessonTen,
   "lesson-11.json": lessonEleven,
+  "lesson-12.json": quadrilateral12,
+  "lesson-13.json": quadrilateral13,
 };

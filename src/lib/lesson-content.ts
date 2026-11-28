@@ -1,3 +1,4 @@
+import { QUAD_FIGURE_KINDS, type QuadFigureKind, type QuadMode } from "@/lib/quadrilateral-classification";
 import type { NaturalFigureKind } from "@/lib/natural-numbers";
 import { INTEGER_FIGURE_KINDS, type IntegerFigureKind } from "@/lib/integers";
 import { INTEGER_MUL_DIV_FIGURE_KINDS, type IntegersMulDivFigureKind } from "@/lib/integers-mul-div";
@@ -10,7 +11,7 @@ import { PARALLELOGRAM_FIGURE_KINDS, PARALLELOGRAM_STUDIO_MODES, type Parallelog
 import { AREA_FIGURE_KINDS, AREA_STUDIO_MODES, type AreaFigureKind, type AreaStudioMode } from "@/lib/parallelogram-area";
 import { PARALLEL_FIGURE_KINDS, PARALLEL_STUDIO_MODES, type ParallelFigureKind, type ParallelStudioMode } from "@/lib/parallel-lines-transversal";
 
-export type FigureKind = NaturalFigureKind | IntegerFigureKind | IntegersMulDivFigureKind | RationalFigureKind | OperationsFigureKind | CoordinateFigureKind | AlgebraFigureKind | EquationsFigureKind | ParallelogramFigureKind | AreaFigureKind | ParallelFigureKind;
+export type FigureKind = NaturalFigureKind | IntegerFigureKind | IntegersMulDivFigureKind | RationalFigureKind | OperationsFigureKind | CoordinateFigureKind | AlgebraFigureKind | EquationsFigureKind | ParallelogramFigureKind | AreaFigureKind | ParallelFigureKind | QuadFigureKind;
 export type ContentOrigin = "book" | "supplement";
 export const EXTRA_EXPLANATION_LABEL = "شرح إضافي للكتاب";
 
@@ -44,6 +45,7 @@ export type Block = Provenance & (
   | { kind: "parallelogramStudio"; mode?: ParallelogramStudioMode }
   | { kind: "parallelogramAreaStudio"; mode?: AreaStudioMode }
   | { kind: "parallelLinesStudio"; mode?: ParallelStudioMode }
+  | { kind: "quadrilateralStudio"; mode: QuadMode }
   | { kind: "bookFigure"; figure: FigureKind }
 );
 export type NotebookSection = { id: string; title: string; writingTask: string; blocks: Block[] };
@@ -52,10 +54,10 @@ export type NotebookSection = { id: string; title: string; writingTask: string; 
 // أثناء التحقق من المحتوى بدل أن يُعرض فراغًا أو يُتجاهل بصمت.
 export const CONTENT_BLOCK_KINDS = [
   "lead", "book", "explain", "def", "law", "example", "steps", "mistake", "note", "math",
-  "check", "summary", "activity", "exercise", "guide", "labtool", "naturalStudio", "integersStudio", "integersMulDivStudio", "rationalStudio", "operationsStudio", "coordinateStudio", "algebraStudio", "equationsStudio", "parallelogramStudio", "parallelogramAreaStudio", "parallelLinesStudio", "bookFigure",
+  "check", "summary", "activity", "exercise", "guide", "labtool", "naturalStudio", "integersStudio", "integersMulDivStudio", "rationalStudio", "operationsStudio", "coordinateStudio", "algebraStudio", "equationsStudio", "parallelogramStudio", "parallelogramAreaStudio", "parallelLinesStudio", "quadrilateralStudio", "bookFigure",
 ] as const;
 export type ContentBlockKind = (typeof CONTENT_BLOCK_KINDS)[number];
-export const FIGURE_KINDS = ["warmup", "counting", "numberLine", "placeValue", ...INTEGER_FIGURE_KINDS, ...INTEGER_MUL_DIV_FIGURE_KINDS, ...RATIONAL_FIGURE_KINDS, ...OPERATIONS_FIGURE_KINDS, ...COORDINATE_FIGURE_KINDS, ...ALGEBRA_FIGURE_KINDS, ...EQUATIONS_FIGURE_KINDS, ...PARALLELOGRAM_FIGURE_KINDS, ...AREA_FIGURE_KINDS, ...PARALLEL_FIGURE_KINDS] as const;
+export const FIGURE_KINDS = ["warmup", "counting", "numberLine", "placeValue", ...INTEGER_FIGURE_KINDS, ...INTEGER_MUL_DIV_FIGURE_KINDS, ...RATIONAL_FIGURE_KINDS, ...OPERATIONS_FIGURE_KINDS, ...COORDINATE_FIGURE_KINDS, ...ALGEBRA_FIGURE_KINDS, ...EQUATIONS_FIGURE_KINDS, ...PARALLELOGRAM_FIGURE_KINDS, ...AREA_FIGURE_KINDS, ...PARALLEL_FIGURE_KINDS, ...QUAD_FIGURE_KINDS] as const;
 export const LAB_TOOLS = ["fraction", "numberline", "equation", "triangle", "percent"] as const;
 export const STUDIO_MODES = ["full", "dots", "line", "places"] as const;
 export const INTEGER_STUDIO_MODES = ["full", "explorer", "addsub", "game", "simplify"] as const;
