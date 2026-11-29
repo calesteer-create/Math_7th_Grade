@@ -1,5 +1,8 @@
 import quadrilateral13 from "@/content/assessments/special-parallelograms.json";
 import quadrilateral12 from "@/content/assessments/parallelogram-tests.json";
+import centralSymmetryAssessment from "@/content/assessments/central-symmetry.json";
+import pointImageAssessment from "@/content/assessments/point-image.json";
+import centerAxisAssessment from "@/content/assessments/center-axis.json";
 import naturalNumbersAssessment from "@/content/assessments/natural-numbers.json";
 import integersAddSubAssessment from "@/content/assessments/integers-add-sub.json";
 import integersMulDivAssessment from "@/content/assessments/integers-mul-div.json";
@@ -28,4 +31,7 @@ export const ASSESSMENT_INDEX: Record<string, unknown> = {
   "assessments/parallel-lines-transversal.json": parallelLinesTransversalAssessment,
   "assessments/parallelogram-tests.json": quadrilateral12,
   "assessments/special-parallelograms.json": quadrilateral13,
+  "assessments/central-symmetry.json": centralSymmetryAssessment,
+  "assessments/point-image.json": pointImageAssessment,
+  "assessments/center-axis.json": centerAxisAssessment,
 };

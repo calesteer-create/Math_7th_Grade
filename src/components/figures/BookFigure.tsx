@@ -11,6 +11,9 @@ import EquationsBookFigure from "@/components/figures/EquationsFigures";
 import ParallelogramBookFigure from "@/components/figures/ParallelogramFigures";
 import ParallelogramAreaBookFigure from "@/components/figures/ParallelogramAreaFigures";
 import ParallelLinesBookFigure from "@/components/figures/ParallelLinesFigures";
+import CentralSymmetryFigure from "@/components/figures/CentralSymmetryFigures";
+import PointImageFigure from "@/components/figures/PointImageFigures";
+import CenterAxisFigure from "@/components/figures/CenterAxisFigures";
 import type { NaturalFigureKind } from "@/lib/natural-numbers";
 import { INTEGER_FIGURE_KINDS, type IntegerFigureKind } from "@/lib/integers";
 import { INTEGER_MUL_DIV_FIGURE_KINDS, type IntegersMulDivFigureKind } from "@/lib/integers-mul-div";
@@ -22,8 +25,11 @@ import { EQUATIONS_FIGURE_KINDS, type EquationsFigureKind } from "@/lib/solving-
 import { PARALLELOGRAM_FIGURE_KINDS, type ParallelogramFigureKind } from "@/lib/parallelogram-symmetry";
 import { AREA_FIGURE_KINDS, type AreaFigureKind } from "@/lib/parallelogram-area";
 import { PARALLEL_FIGURE_KINDS, type ParallelFigureKind } from "@/lib/parallel-lines-transversal";
+import { CENTRAL_FIGURE_KINDS, type CentralFigureKind } from "@/lib/central-symmetry";
+import { POINT_FIGURE_KINDS, type PointFigureKind } from "@/lib/point-image";
+import { CENTER_AXIS_FIGURE_KINDS, type CenterAxisFigureKind } from "@/lib/center-axis-symmetry";
 
-export type BookFigureKind = NaturalFigureKind | IntegerFigureKind | IntegersMulDivFigureKind | RationalFigureKind | OperationsFigureKind | CoordinateFigureKind | AlgebraFigureKind | EquationsFigureKind | ParallelogramFigureKind | AreaFigureKind | ParallelFigureKind | QuadFigureKind;
+export type BookFigureKind = NaturalFigureKind | IntegerFigureKind | IntegersMulDivFigureKind | RationalFigureKind | OperationsFigureKind | CoordinateFigureKind | AlgebraFigureKind | EquationsFigureKind | ParallelogramFigureKind | AreaFigureKind | ParallelFigureKind | QuadFigureKind | CentralFigureKind | PointFigureKind | CenterAxisFigureKind;
 
 export default function BookFigure({ figure, neutral }: { figure: BookFigureKind; neutral?: boolean }) {
   if ((QUAD_FIGURE_KINDS as readonly string[]).includes(figure)) return <QuadrilateralFigure kind={figure as QuadFigureKind} neutral={neutral}/>;
@@ -35,6 +41,15 @@ export default function BookFigure({ figure, neutral }: { figure: BookFigureKind
   }
   if ((PARALLEL_FIGURE_KINDS as readonly string[]).includes(figure)) {
     return <ParallelLinesBookFigure kind={figure as ParallelFigureKind} />;
+  }
+  if ((CENTRAL_FIGURE_KINDS as readonly string[]).includes(figure)) {
+    return <CentralSymmetryFigure kind={figure as CentralFigureKind} />;
+  }
+  if ((POINT_FIGURE_KINDS as readonly string[]).includes(figure)) {
+    return <PointImageFigure kind={figure as PointFigureKind} />;
+  }
+  if ((CENTER_AXIS_FIGURE_KINDS as readonly string[]).includes(figure)) {
+    return <CenterAxisFigure kind={figure as CenterAxisFigureKind} />;
   }
   if ((ALGEBRA_FIGURE_KINDS as readonly string[]).includes(figure)) {
     return <AlgebraBookFigure figure={figure as AlgebraFigureKind} />;

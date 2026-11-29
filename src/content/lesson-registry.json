@@ -236,24 +236,36 @@
       "unitId": 4,
       "order": 1,
       "title": "التناظر المركزي",
-      "sourcePage": 59,
-      "status": "pending"
+      "sourcePage": 68,
+      "status": "published",
+      "key": "central-symmetry",
+      "contentRef": "lesson-14.json",
+      "assessmentRef": "assessments/central-symmetry.json",
+      "practiceRef": "practice/central-symmetry.json"
     },
     {
       "id": 15,
       "unitId": 4,
       "order": 2,
-      "title": "إيجاد النظيم بالنسبة إلى نقطة",
-      "sourcePage": 68,
-      "status": "pending"
+      "title": "إيجاد النظير بالنسبة إلى نقطة",
+      "sourcePage": 71,
+      "status": "published",
+      "key": "point-image",
+      "contentRef": "lesson-15.json",
+      "assessmentRef": "assessments/point-image.json",
+      "practiceRef": "practice/point-image.json"
     },
     {
       "id": 16,
       "unitId": 4,
       "order": 3,
       "title": "مركز ومحور التناظر",
-      "sourcePage": 71,
-      "status": "pending"
+      "sourcePage": 75,
+      "status": "published",
+      "key": "center-axis",
+      "contentRef": "lesson-16.json",
+      "assessmentRef": "assessments/center-axis.json",
+      "practiceRef": "practice/center-axis.json"
     },
     {
       "id": 17,
