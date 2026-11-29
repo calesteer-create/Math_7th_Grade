@@ -2,7 +2,7 @@
 
 import DiagramMath from "@/components/DiagramMath";
 import FigureFrame from "@/components/figures/FigureFrame";
-import { pt, svgPoints, svgTickMarks, toSvg, type Pt, type SvgViewport } from "@/lib/geometry-core";
+import { midpoint, pt, svgPoints, svgTickMarks, toSvg, type Pt, type SvgViewport } from "@/lib/geometry-core";
 import {
   CHECK_SHAPE,
   CIRCLE,
@@ -100,14 +100,17 @@ function TableSquareRhombusRectSvg() {
         {(() => {
           const vp: SvgViewport = { originX: 116, originY: 190, scale: 38 };
           const A = toSvg(SQUARE.A, vp), B = toSvg(SQUARE.B, vp), C = toSvg(SQUARE.C, vp), D = toSvg(SQUARE.D, vp), O = toSvg(SQUARE.O, vp);
-          const midAB = toSvg(pt(0, -SQUARE.B.y), vp); const midBC = toSvg(pt(SQUARE.B.x, 0), vp);
+          const midAB = toSvg(midpoint(SQUARE.A, SQUARE.B), vp);
+          const midBC = toSvg(midpoint(SQUARE.B, SQUARE.C), vp);
+          const midCD = toSvg(midpoint(SQUARE.C, SQUARE.D), vp);
+          const midAD = toSvg(midpoint(SQUARE.A, SQUARE.D), vp);
           return <g>
-            <polygon points={svgPoints([A, B, C, D])} fill="#eff6ff" stroke="#1e3a8a" strokeWidth={2.2} />
-            <line x1={A.x} y1={A.y} x2={C.x} y2={C.y} stroke="#dc2626" strokeWidth={2} />
-            <line x1={B.x} y1={B.y} x2={D.x} y2={D.y} stroke="#dc2626" strokeWidth={2} />
-            <line x1={midAB.x} y1={midAB.y} x2={toSvg(pt(0, SQUARE.C.y), vp).x} y2={toSvg(pt(0, SQUARE.C.y), vp).y} stroke="#dc2626" strokeWidth={2} />
-            <line x1={toSvg(pt(-SQUARE.B.x, 0), vp).x} y1={toSvg(pt(-SQUARE.B.x, 0), vp).y} x2={midBC.x} y2={midBC.y} stroke="#dc2626" strokeWidth={2} />
-            <circle cx={O.x} cy={O.y} r={4} fill="#dc2626" />
+            <polygon data-square-outline="true" points={svgPoints([A, B, C, D])} fill="#eff6ff" stroke="#1e3a8a" strokeWidth={2.2} />
+            <line data-square-axis="diagonal-AC" x1={A.x} y1={A.y} x2={C.x} y2={C.y} stroke="#dc2626" strokeWidth={2} />
+            <line data-square-axis="diagonal-BD" x1={B.x} y1={B.y} x2={D.x} y2={D.y} stroke="#dc2626" strokeWidth={2} />
+            <line data-square-axis="vertical" x1={midAB.x} y1={midAB.y} x2={midCD.x} y2={midCD.y} stroke="#dc2626" strokeWidth={2} />
+            <line data-square-axis="horizontal" x1={midAD.x} y1={midAD.y} x2={midBC.x} y2={midBC.y} stroke="#dc2626" strokeWidth={2} />
+            <circle data-square-center="true" cx={O.x} cy={O.y} r={4} fill="#dc2626" />
             <DiagramMath tex="O" x={O.x + 6} y={O.y - 20} width={22} height={20} fontSize={13} color="#dc2626" />
           </g>;
         })()}

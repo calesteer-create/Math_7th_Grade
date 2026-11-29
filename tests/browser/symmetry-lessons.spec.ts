@@ -124,6 +124,69 @@ test("lessons 14–16 render their source figures, activities, quizzes and embed
   expect(consoleErrors).toEqual([]);
 });
 
+test("lesson 16 p.75 square drawing has four independent symmetry axes through O", async ({ page }, info) => {
+  await page.goto(`${BASE}/lessons/16/`);
+  await stage(page, 2);
+
+  const figure = page.locator('[data-book-figure="caTableSquareRhombusRect"]');
+  const svg = figure.locator("svg[role='img']");
+  await expect(svg).toBeVisible();
+  const expectedWidth = info.project.name === "desktop-1366" ? 1366 : 1920;
+  expect(page.viewportSize()?.width).toBe(expectedWidth);
+
+  const geometry = await svg.evaluate(node => {
+    const outline = node.querySelector<SVGPolygonElement>("[data-square-outline]");
+    const centerMark = node.querySelector<SVGCircleElement>("[data-square-center]");
+    if (!outline || !centerMark) throw new Error("Square outline or center marker is missing.");
+    const vertices = outline.getAttribute("points")!.trim().split(/\s+/).map(pair => {
+      const [x, y] = pair.split(",").map(Number);
+      return { x, y };
+    });
+    const center = { x: Number(centerMark.getAttribute("cx")), y: Number(centerMark.getAttribute("cy")) };
+    const axes = Array.from(node.querySelectorAll<SVGLineElement>("line[data-square-axis]"), line => ({
+      name: line.getAttribute("data-square-axis") ?? "",
+      x1: Number(line.getAttribute("x1")),
+      y1: Number(line.getAttribute("y1")),
+      x2: Number(line.getAttribute("x2")),
+      y2: Number(line.getAttribute("y2")),
+    }));
+    return { vertices, center, axes };
+  });
+
+  expect(geometry.vertices).toHaveLength(4);
+  expect(geometry.axes).toHaveLength(4);
+  const axes = new Map(geometry.axes.map(axis => [axis.name, axis]));
+  expect([...axes.keys()].sort()).toEqual(["diagonal-AC", "diagonal-BD", "horizontal", "vertical"]);
+
+  const [A, B, C, D] = geometry.vertices;
+  const midpoint = (p: typeof A, q: typeof A) => ({ x: (p.x + q.x) / 2, y: (p.y + q.y) / 2 });
+  const expectedEndpoints: Record<string, [typeof A, typeof A]> = {
+    "diagonal-AC": [A, C],
+    "diagonal-BD": [B, D],
+    vertical: [midpoint(A, B), midpoint(C, D)],
+    horizontal: [midpoint(A, D), midpoint(B, C)],
+  };
+  const directions = new Set<string>();
+  for (const [name, [expectedStart, expectedEnd]] of Object.entries(expectedEndpoints)) {
+    const axis = axes.get(name)!;
+    expect(Math.hypot(axis.x2 - axis.x1, axis.y2 - axis.y1)).toBeGreaterThan(1);
+    expect(Math.hypot(axis.x1 - expectedStart.x, axis.y1 - expectedStart.y)).toBeLessThan(0.01);
+    expect(Math.hypot(axis.x2 - expectedEnd.x, axis.y2 - expectedEnd.y)).toBeLessThan(0.01);
+
+    const dx = axis.x2 - axis.x1;
+    const dy = axis.y2 - axis.y1;
+    const length = Math.hypot(dx, dy);
+    const offset = Math.abs((geometry.center.x - axis.x1) * dy - (geometry.center.y - axis.y1) * dx) / length;
+    expect(offset).toBeLessThan(0.01);
+    let ux = dx / length, uy = dy / length;
+    if (ux < -1e-6 || (Math.abs(ux) <= 1e-6 && uy < 0)) { ux = -ux; uy = -uy; }
+    directions.add(`${Math.round(ux * 1000)},${Math.round(uy * 1000)}`);
+  }
+  expect(directions.size).toBe(4);
+
+  await figure.screenshot({ path: info.outputPath(`lesson-16-p75-square-axes-${info.project.name}.png`), animations: "disabled" });
+});
+
 test("interactive studios for lessons 14–16 respond across their source-aligned tabs", async ({ page }) => {
   test.setTimeout(90000);
   const runtimeErrors: string[] = [];
