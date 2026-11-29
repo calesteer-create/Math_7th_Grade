@@ -9,7 +9,7 @@ import { UNIT_EXERCISE_NOTICE, gradeUnitExercise, validateUnitExercises, type Un
 const data = validateUnitExercises(unitOne, "unit-exercises/unit-1.json");
 const data2 = validateUnitExercises(unitTwo, "unit-exercises/unit-2.json");
 
-test("Unit exercise files validate strictly and are registered for units 1 and 2 only", () => {
+test("Legacy unit exercise files validate strictly and retain their registration", () => {
   assert.equal(data.unitId, 1);
   assert.equal(data.exercises.length, 25);
   assert.equal(data.groups.length, 5);
@@ -18,9 +18,10 @@ test("Unit exercise files validate strictly and are registered for units 1 and 2
   assert.equal(data2.groups.length, 4);
   assert.equal(hasUnitExercises(1), true);
   assert.equal(hasUnitExercises(2), true);
-  assert.equal(hasUnitExercises(3), false);
-  assert.equal(unitExercisesRef(3), null);
-  assert.equal(Object.keys(UNIT_EXERCISES_INDEX).length, 2);
+  assert.equal(hasUnitExercises(3), true);
+  assert.equal(hasUnitExercises(4), false);
+  assert.equal(unitExercisesRef(4), null);
+  assert.equal(Object.keys(UNIT_EXERCISES_INDEX).length, 3);
 });
 
 test("Every textbook exercise number 1–21 from pages 23–26 is covered", () => {
@@ -116,11 +117,12 @@ test("Unit exercises are independent from lesson progress: no storage keys, no p
 
 test("Only units with a declared data file may publish an exercises section", () => {
   const files = readdirSync("src/content/unit-exercises").filter(name => name.endsWith(".json")).sort();
-  assert.deepEqual(files, ["unit-1.json", "unit-2.json"]);
+  assert.deepEqual(files, ["unit-1.json", "unit-2.json", "unit-3.json"]);
   const index = readFileSync("src/content/unit-exercise-index.ts", "utf8");
   assert.match(index, /1:\s*unitOneExercises/);
   assert.match(index, /2:\s*unitTwoExercises/);
-  assert.ok(!/3:\s*/.test(index));
+  assert.match(index, /3:\s*unitThreeExercises/);
+  assert.ok(!/4:\s*/.test(index));
 });
 
 test("Unit 2: Every textbook exercise number 1–12 from pages 38–40 is covered", () => {
