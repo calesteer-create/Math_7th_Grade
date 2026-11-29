@@ -1,10 +1,11 @@
 // تمرينات الوحدة: بنية مستقلة عن حزم الدروس، وتصحيح فوري بلا أي أثر على النقاط
 // أو خريطة المهارات أو تقدّم الدروس. لا تُكتب أي حالة في localStorage من هذا الملف.
 import { normalizeDigits, parseExactNumber } from "@/lib/numbers";
+import { validateUnitThree } from "./unit-three-exercises";
 import { assertMathText, assertValidTeX } from "@/lib/math-text";
 
-export type UnitFieldType = "integer" | "signed-integer" | "choice" | "range";
-export type UnitField = { key: string; label: string; type: UnitFieldType; choices?: string[]; min?: number; max?: number };
+export type UnitFieldType = "integer" | "signed-integer" | "choice" | "range" | "text" | "proof" | "construction";
+export type UnitField = { key: string; label: string; type: UnitFieldType; choices?: string[]; min?: number; max?: number; review?: string[]; accepted?: string[] };
 export type UnitSolution = { steps: { title: string; text: string; formula?: string }[]; final: string };
 export type UnitExercise = {
   key: string;
@@ -64,6 +65,7 @@ function requiredKeys(object: Record<string, unknown>, required: string[], sourc
 
 /** فحص صارم لملف تمرينات الوحدة قبل العرض أو التصدير. */
 export function validateUnitExercises(raw: unknown, source = "unit-1.json"): UnitExercisesFile {
+  if (raw && typeof raw === "object" && "unitId" in raw && raw.unitId === 3) return validateUnitThree(raw);
   const file = record(raw, source, "الملف");
   onlyKeys(file, ["unitId", "revision", "title", "intro", "groups", "exercises"], source, "الملف");
   requiredKeys(file, ["unitId", "revision", "title", "intro", "groups", "exercises"], source, "الملف");
@@ -209,6 +211,9 @@ export type UnitFeedback = { correct: boolean; fields: { key: string; label: str
 const choiceText = (value: string) => normalizeDigits(value).replace(/[−–—]/g, "-").replace(/\s+/g, " ").trim();
 
 export function gradeUnitExercise(exercise: UnitExercise, response: Record<string, string>): UnitFeedback {
+  if (exercise.fields.some(field => ["text", "proof", "construction"].includes(field.type))) {
+    throw new Error("حقول الوحدة الثالثة تُراجع بمصحّحها الخاص؛ البراهين والإنشاءات لا تُصحّح آليًا.");
+  }
   const fields = exercise.fields.map(field => {
     const raw = normalizeDigits(String(response[field.key] ?? "")).replace(/[−–—]/g, "-").trim();
     const compact = raw.replace(/\s+/g, "");
