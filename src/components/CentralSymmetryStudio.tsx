@@ -50,12 +50,12 @@ export default function CentralSymmetryStudio({ mode = "full" }: { mode?: "full"
   const pRot = rotated.map(p => toSvg(p, vpR));
 
   // مقياس ونطاقات منزلقات تبقي A وO وA' داخل الإطار في كل الحالات الحدية.
-  const vpP: SvgViewport = { originX: 150, originY: 200, scale: 32 };
+  const vpP: SvgViewport = { originX: 60, originY: 48, scale: 24 };
   const pO = toSvg(O, vpP);
   const pA = toSvg(A, vpP);
   const pAp = toSvg(Ap, vpP);
 
-  const vpS: SvgViewport = { originX: 130, originY: 210, scale: 32 };
+  const vpS: SvgViewport = { originX: 60, originY: 48, scale: 24 };
   const pSO = toSvg(SO, vpS);
   const pShape = shape.map(p => toSvg(p, vpS));
   const pImg = inv.image.map(p => toSvg(p, vpS));
