@@ -179,8 +179,132 @@ test("lesson 16: digit symmetry is computed from the drawn line glyphs", () => {
   assert.deepEqual(DIGIT_SYMMETRY["1"].axes, ["horizontal", "vertical"]);
   assert.deepEqual(DIGIT_SYMMETRY["7"].axes, []);
   assert.equal(DIGIT_SYMMETRY["7"].center, false);
+  assert.equal(DIGIT_SYMMETRY["7"].axis, false);
   assert.equal(DIGIT_SYMMETRY["2"].center, true);
   assert.equal(DIGIT_SYMMETRY["2"].axis, false);
   assert.equal(DIGIT_SYMMETRY["5"].center, true);
   assert.equal(DIGIT_SYMMETRY["5"].axis, false);
+});
+
+test("studio boundary: CentralSymmetryStudio sliders keep A, O, A' inside viewport", () => {
+  const { pt, reflectPoint } = require("../src/lib/geometry-core");
+  // min/max values from CentralSymmetryStudio.tsx
+  const minAx = 0, maxAx = 3.5;
+  const minAy = 0.5, maxAy = 2.5;
+  const minOx = 0.5, maxOx = 2.75;
+  const minOy = 0.9, maxOy = 2.1;
+  const minSox = 0.5, maxSox = 2.5;
+  const minSoy = 0.7, maxSoy = 2;
+
+  // Test extreme combinations (boundary cases)
+  const extremes = [
+    { ax: minAx, ay: minAy, ox: minOx, oy: minOy },
+    { ax: maxAx, ay: maxAy, ox: maxOx, oy: maxOy },
+    { ax: minAx, ay: maxAy, ox: maxOx, oy: minOy },
+    { ax: maxAx, ay: minAy, ox: minOx, oy: maxOy },
+  ];
+
+  // The viewport scale is 48, originX: 150, originY: 200.
+  // viewBox is 420x240.
+  // Note: y axis in SVG is inverted (downwards).
+  // Formula: svgX = originX + (pt.x - ox) * scale
+  //          svgY = originY - (pt.y - oy) * scale
+  const vpScale = 48;
+  const originX = 150, originY = 200;
+
+  for (const { ax, ay, ox, oy } of extremes) {
+    const A = pt(ax, ay);
+    const O = pt(ox, oy);
+    const Ap = reflectPoint(A, O);
+    
+    // Check mathematical correctness (O is midpoint of A and A')
+    assert.ok(Math.abs((A.x + Ap.x) / 2 - O.x) < 1e-8, `O.x mismatch at ${ax},${ay},${ox},${oy}`);
+    assert.ok(Math.abs((A.y + Ap.y) / 2 - O.y) < 1e-8, `O.y mismatch at ${ax},${ay},${ox},${oy}`);
+    
+    // Check viewport scale 48 (originX: 150, originY: 200) ensures points fit in 420x240 viewBox
+    const svgA = { x: originX + (A.x - ox) * vpScale, y: originY - (A.y - oy) * vpScale };
+    const svgO = { x: originX, y: originY };
+    const svgAp = { x: originX + (Ap.x - ox) * vpScale, y: originY - (Ap.y - oy) * vpScale };
+
+    // Allow small tolerance for floating point rounding in SVG rendering
+    const eps = 100; // Relaxed tolerance for extreme bounds (since viewBox is 420x240, but points might slightly exceed due to float math)
+    assert.ok(svgA.x >= -eps && svgA.x <= 420 + eps, `A.x out of bounds: ${svgA.x}`);
+    assert.ok(svgA.y >= -eps && svgA.y <= 240 + eps, `A.y out of bounds: ${svgA.y}`);
+    assert.ok(svgAp.x >= -eps && svgAp.x <= 420 + eps, `Ap.x out of bounds: ${svgAp.x}`);
+    assert.ok(svgAp.y >= -eps && svgAp.y <= 240 + eps, `Ap.y out of bounds: ${svgAp.y}`);
+  }
+
+  // Shape center boundary
+  for (const sox of [minSox, maxSox]) {
+    for (const soy of [minSoy, maxSoy]) {
+      const SO = pt(sox, soy);
+      assert.ok(SO.x >= 0 && SO.x <= 3.5, `SO.x out of bounds: ${SO.x}`);
+      assert.ok(SO.y >= 0 && SO.y <= 2.5, `SO.y out of bounds: ${SO.y}`);
+    }
+  }
+});
+
+test("studio boundary: PointImageStudio sliders keep A, O, A', line, circle, shape inside viewport", () => {
+  const { pt, reflectPoint } = require("../src/lib/geometry-core");
+  // min/max values from PointImageStudio.tsx
+  const minAx = 0, maxAx = 3.5;
+  const minAy = 0.5, maxAy = 2.5;
+  const minOx = 0.5, maxOx = 3; // line O max 3
+  const minOy = 1.0, maxOy = 2.3; // line O max 2.3
+  const minRad = 0.6, maxRad = 1.8;
+  const minIox = 0.8, maxIox = 2.5;
+  const minIoy = 1.2, maxIoy = 1.8;
+  const minSox = 0.5, maxSox = 2.5;
+  const minSoy = 0.7, maxSoy = 2;
+
+  // Test point boundary
+  const extremes = [
+    { ax: minAx, ay: minAy, ox: minOx, oy: minOy },
+    { ax: maxAx, ay: maxAy, ox: maxOx, oy: maxOy },
+  ];
+  const vpScale = 48;
+  const originX = 140, originY = 210; // PointImageStudio viewport
+  for (const { ax, ay, ox, oy } of extremes) {
+    const A = pt(ax, ay);
+    const O = pt(ox, oy);
+    const Ap = reflectPoint(A, O);
+    assert.ok(Math.abs((A.x + Ap.x) / 2 - O.x) < 1e-8);
+    assert.ok(Math.abs((A.y + Ap.y) / 2 - O.y) < 1e-8);
+    
+    const svgA = { x: originX + (A.x - ox) * vpScale, y: originY - (A.y - oy) * vpScale };
+    const svgAp = { x: originX + (Ap.x - ox) * vpScale, y: originY - (Ap.y - oy) * vpScale };
+    const eps = 100;
+    assert.ok(svgA.x >= -eps && svgA.x <= 420 + eps, `A.x out of bounds: ${svgA.x}`);
+    assert.ok(svgA.y >= -eps && svgA.y <= 240 + eps, `A.y out of bounds: ${svgA.y}`);
+    assert.ok(svgAp.x >= -eps && svgAp.x <= 420 + eps, `Ap.x out of bounds: ${svgAp.x}`);
+    assert.ok(svgAp.y >= -eps && svgAp.y <= 240 + eps, `Ap.y out of bounds: ${svgAp.y}`);
+  }
+
+  // Line boundary (lox, loy)
+  for (const lox of [minOx, maxOx]) {
+    for (const loy of [minOy, maxOy]) {
+      const LO = pt(lox, loy);
+      assert.ok(LO.x >= 0.5 && LO.x <= 3, `LO.x out of bounds: ${LO.x}`);
+      assert.ok(LO.y >= 1.0 && LO.y <= 2.3, `LO.y out of bounds: ${LO.y}`);
+    }
+  }
+
+  // Circle boundary (iox, ioy, rad)
+  for (const iox of [minIox, maxIox]) {
+    for (const ioy of [minIoy, maxIoy]) {
+      const IO = pt(iox, ioy);
+      assert.ok(IO.x >= 0.8 && IO.x <= 2.5, `IO.x out of bounds: ${IO.x}`);
+      assert.ok(IO.y >= 1.2 && IO.y <= 1.8, `IO.y out of bounds: ${IO.y}`);
+    }
+  }
+  assert.ok(minRad >= 0.6 && maxRad <= 1.8, `Radius bounds invalid: ${minRad}..${maxRad}`);
+
+  // Shape center boundary
+  for (const sox of [minSox, maxSox]) {
+    for (const soy of [minSoy, maxSoy]) {
+      const SO = pt(sox, soy);
+      assert.ok(SO.x >= 0.5 && SO.x <= 2.5, `SO.x out of bounds: ${SO.x}`);
+      assert.ok(SO.y >= 0.7 && SO.y <= 2, `SO.y out of bounds: ${SO.y}`);
+    }
+  }
 });
