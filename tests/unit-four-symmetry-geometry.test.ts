@@ -387,8 +387,8 @@ test("studio boundary: PointImageStudio sliders keep A, O, A', line, circle, sha
     const svgImg = triImg.map((p: {x: number, y: number}) => ({ x: vpS.originX + (p.x - sox) * vpScale, y: vpS.originY - (p.y - soy) * vpScale }));
     
     assert.ok(fitsS(svgSO.x, svgSO.y), `SO out of bounds`);
-    svgTri.forEach((p: {x: number, y: number}) => assert.ok(fitsS(p.x, p.y), `Tri point out of bounds`));
-    svgImg.forEach((p: {x: number, y: number}) => assert.ok(fitsS(p.x, p.y), `Img point out of bounds`));
+    svgTri.forEach((p: {x: number, y: number}, i: number) => assert.ok(fitsS(p.x, p.y), `Tri point ${i} out of bounds`));
+    svgImg.forEach((p: {x: number, y: number}, i: number) => assert.ok(fitsS(p.x, p.y), `Img point ${i} out of bounds`));
     assert.ok(sox >= limits.sox.min && sox <= limits.sox.max, `SO.x out of bounds: ${sox}`);
     assert.ok(soy >= limits.soy.min && soy <= limits.soy.max, `SO.y out of bounds: ${soy}`);
   }
