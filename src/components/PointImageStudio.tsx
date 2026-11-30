@@ -55,7 +55,7 @@ export default function PointImageStudio({ mode = "full" }: { mode?: "full" | "p
   const seg = segmentImage(TRI[0], TRI[1], SO);
   const ray = rayImage(TRI[0], TRI[1], SO);
 
-  const vp: SvgViewport = { originX: 180, originY: 120, scale: 12 };
+  const vp: SvgViewport = { originX: 180, originY: 122, scale: 11 };
   const pO = toSvg(O, vp), pA = toSvg(A, vp), pAp = toSvg(Ap, vp);
   const pLO = toSvg(LO, vp);
   const pLA = toSvg(lA, vp), pLB = toSvg(lB, vp), pLAp = toSvg(lineImg.ap, vp), pLBp = toSvg(lineImg.bp, vp);
