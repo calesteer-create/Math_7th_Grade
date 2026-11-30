@@ -253,11 +253,12 @@ function TrainLineSvg() {
   const d1a = toSvg(m.d1a, leftVp), d1b = toSvg(m.d1b, leftVp), O1 = toSvg(m.O1, leftVp);
   const d2a = toSvg(m.d2a, rightVp), d2b = toSvg(m.d2b, rightVp), O2 = toSvg(m.O2, rightVp);
   return (
-    <svg viewBox="0 0 660 200" className="mx-auto block w-full max-w-[660px]" role="img" aria-label="المستقيم d في حالتين: الحالة ① على اليمين يمر بها O، والحالة ② على اليسار لا يمر بها O">
+    <svg viewBox="0 0 660 200" className="mx-auto block w-full max-w-[660px]" role="img" aria-label="المستقيم d في حالتين: الحالة ① على اليسار لا يمر بها O، والحالة ② على اليمين يمر بها O">
       <rect x={8} y={8} width={318} height={184} rx={14} fill="#ffffff" stroke="#e2e8f0" />
       <rect x={334} y={8} width={318} height={184} rx={14} fill="#ffffff" stroke="#e2e8f0" />
-      <text x={167} y={30} textAnchor="middle" fill="#1e3a8a" fontSize={13} fontWeight={800}>الحالة ②</text>
-      <text x={493} y={30} textAnchor="middle" fill="#1e3a8a" fontSize={13} fontWeight={800}>الحالة ①</text>
+      {/* نص الدرس والتدريب: ① O خارج d و② O على d — اللوحة اليسرى d1 خارج، واليمنى d2 على. */}
+      <text x={167} y={30} textAnchor="middle" fill="#1e3a8a" fontSize={13} fontWeight={800}>الحالة ①</text>
+      <text x={493} y={30} textAnchor="middle" fill="#1e3a8a" fontSize={13} fontWeight={800}>الحالة ②</text>
       <line x1={d1a.x} y1={d1a.y} x2={d1b.x} y2={d1b.y} stroke="#1d4ed8" strokeWidth={3} strokeLinecap="round" />
       <line x1={d2a.x} y1={d2a.y} x2={d2b.x} y2={d2b.y} stroke="#1d4ed8" strokeWidth={3} strokeLinecap="round" />
       <circle cx={O1.x} cy={O1.y} r={5} fill="#dc2626" stroke="#fff" strokeWidth={1.5} />
@@ -381,7 +382,7 @@ const META: Record<PointFigureKind, { title: string; detail: string }> = {
   piExamplePentagon: { title: "الشكل ABCDE مع المعطيات", detail: "في الشكل المجاور: DE = 3cm و AE = 2cm و AB = 4cm و BC = 2cm والزاوية عند B تساوي 30°. أنشئ نظير الشكل بالنسبة إلى النقطة D." },
   piExamplePentagonSolution: { title: "الحل: نظير الشكل بالنسبة إلى D", detail: "ننشئ نظيرة E بالنسبة إلى D بمسطرة مدرجة، ثم ننشئ نظائر A و B و C بمسطرة مدرجة ومنقلة: E' على DE بحيث DE' = DE = 3cm، و A'E' = AE = 2cm، و A'B' = AB = 4cm، و B'C' = BC = 2cm، والزاوية عند B' تساوي 30°." },
   piTrainGrid: { title: "نظيرات النقاط A و B و C بالنسبة إلى O", detail: "على الشبكة: كل نظير هو النقطة المقابلة عبر O بحيث يكون O منتصف القطعة الواصلة بينهما." },
-  piTrainLine: { title: "نظير المستقيم d بالنسبة إلى O", detail: "في الرسم على اليمين تقع O على d، وعلى اليسار تقع خارج d. أنشئ النظير في كل حالة." },
+  piTrainLine: { title: "نظير المستقيم d بالنسبة إلى O", detail: "الحالة ① على اليسار: O خارج d. الحالة ② على اليمين: O على d. أنشئ النظير في كل حالة." },
   piTrainRay: { title: "نظير نصف المستقيم AX بالنسبة إلى O", detail: "الحالة ① على اليمين: O خارج نصف المستقيم. الحالة ② على اليسار: O واقع عليه. أنشئ النظير في كل حالة." },
   piTrainCircle: { title: "نظير الدائرة التي مركزها O بالنسبة إلى O'", detail: "من اليمين إلى اليسار: تقع O' على الدائرة، ثم خارجها، ثم داخلها. أنشئ نظير الدائرة في كل حالة." },
   piTrainCirclePoints: { title: "دائرة مركزها O والنقاط A وB وC على محيطها", detail: "ارسم الشكل، ثم اشرح طريقة إنشاء نظير كل من النقاط A وB وC بالنسبة إلى O بمسطرة غير مدرجة." },

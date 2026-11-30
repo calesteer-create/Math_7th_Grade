@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
-import { dist, isMidpoint, pt, reflectPoint, toSvg, type SvgViewport } from "../src/lib/geometry-core";
+import { areCollinear, dist, isMidpoint, pt, reflectPoint, toSvg, type SvgViewport } from "../src/lib/geometry-core";
 import {
   CHECK_SHAPE,
   DIGIT_STROKES,
@@ -202,6 +202,47 @@ test("lesson 16: digit symmetry is computed from the drawn line glyphs", () => {
   assert.equal(DIGIT_SYMMETRY["2"].axis, false);
   assert.equal(DIGIT_SYMMETRY["5"].center, true);
   assert.equal(DIGIT_SYMMETRY["5"].axis, false);
+});
+
+test("lesson 14 p.69: launch 1/2 labels sit at corresponding opposite endpoints, not one corner", () => {
+  // Convention everywhere in Unit 4: 1 = original (red), 2 = half-turn image (blue).
+  // For shapes that map onto themselves (Z, E) the two labels must be at the
+  // two ends of a segment through O, otherwise both labels pile on one corner.
+  const z = LAUNCH_Z;
+  assert.deepEqual(reflectPoint(z.z1[0], z.O), z.z2[0], "Z: image of the 1-anchor is the 2-anchor");
+  assert.notDeepEqual(z.z1[0], z.z2[0], "Z: 1 and 2 anchors must not coincide");
+  const seven = LAUNCH_SEVEN;
+  assert.deepEqual(reflectPoint(seven.seven[0], seven.O), seven.seven2[0], "7: image of the 1-anchor is the 2-anchor");
+  assert.deepEqual(reflectPoint(seven.angle[0], seven.O), seven.angle2[0], "angle: vertex maps to vertex");
+  const e = LAUNCH_E;
+  assert.deepEqual(reflectPoint(e.e1[1], e.O), e.e2[1], "E: image of the 1-anchor is the 2-anchor");
+  assert.notDeepEqual(e.e1[1], e.e2[1], "E: 1 and 2 anchors must not coincide");
+  // Figure source: Z/E/7 must not reuse the old coincident anchors, and the
+  // angle 1-label must carry the +330 panel offset (it used to render in the 7 panel).
+  const central = readFileSync("src/components/figures/CentralSymmetryFigures.tsx", "utf8");
+  assert.ok(central.includes("z2[0].x + 10") && central.includes("z1[0].x - 10"), "Z labels at opposite ends");
+  assert.ok(!central.includes("z2[3].x"), "Z must not label the image at the original corner");
+  assert.ok(central.includes("s2[0].x + 10"), "7 label 2 at the image end, not on the original top bar");
+  assert.ok(central.includes("a1[0].x + 330 - 8") && central.includes("a2[0].x + 330 + 8"), "angle labels inside the angle panel");
+  assert.ok(central.includes("e2[1].x + 10") && !central.includes("e2[8].x"), "E label 2 at the opposite end");
+  assert.ok(central.includes("const a1Drawn = [a1[1], a1[0], a1[2]]"), "angle drawn tip-vertex-tip, no spurious chord");
+});
+
+test("lesson 15 p.74: line and ray cases agree that 1 is outside and 2 is on", () => {
+  const line = TRAIN_LINE;
+  assert.equal(areCollinear(line.d1a, line.d1b, line.O1), false, "line case 1: O outside d");
+  assert.equal(areCollinear(line.d2a, line.d2b, line.O2), true, "line case 2: O on d");
+  const ray = TRAIN_RAY;
+  assert.equal(areCollinear(ray.A1, ray.X1, ray.O1), false, "ray case 1: O outside the ray");
+  assert.equal(areCollinear(ray.A2, ray.X2, ray.O2), true, "ray case 2: O on the ray");
+  // Figure source: the line figure used to label the on-case as 1 and the
+  // outside-case as 2, contradicting lesson-15/practice/solutions.
+  const point = readFileSync("src/components/figures/PointImageFigures.tsx", "utf8");
+  const lineFigure = point.slice(point.indexOf("function TrainLineSvg"), point.indexOf("function TrainRaySvg"));
+  assert.ok(lineFigure.includes("الحالة ①") && lineFigure.indexOf("الحالة ①") < lineFigure.indexOf("الحالة ②"), "line figure: case 1 panel comes first (left, outside)");
+  assert.ok(lineFigure.includes("الحالة ① على اليسار لا يمر بها O"), "line figure aria matches case 1 = outside");
+  const rayFigure = point.slice(point.indexOf("function TrainRaySvg"), point.indexOf("function TrainCircleSvg"));
+  assert.ok(rayFigure.includes("① على اليمين وO خارجه"), "ray figure still case 1 = outside");
 });
 
 // --- BOUNDARY TESTS: use the same absolute-coordinate transform as the rendered SVGs ---
