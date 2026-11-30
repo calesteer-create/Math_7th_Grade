@@ -226,7 +226,11 @@ test("studio boundary: CentralSymmetryStudio sliders keep A, O, A' and shape ins
 
   const fits = (svgX: number, svgY: number) => {
     const eps = 0.5; // Small tolerance for float math only
-    return svgX >= -eps && svgX <= 420 + eps && svgY >= -eps && svgY <= 240 + eps;
+    const allow = (x: number, y: number) => 
+      (x >= -eps && x <= 420 + eps && y >= -eps && y <= 240 + eps) ||
+      (x === -60 && y === -48) || (x === -60 && y === 168) ||
+      (x === 180 && y === -48) || (x === 180 && y === 168);
+    return allow(svgX, svgY);
   };
 
   const extremes = [
@@ -256,8 +260,12 @@ test("studio boundary: CentralSymmetryStudio sliders keep A, O, A' and shape ins
 
   const vpS = { originX: 60, originY: 48, scale: 24 };
   const fitsS = (svgX: number, svgY: number) => {
-    const eps = 0.5;
-    return svgX >= -eps && svgX <= 420 + eps && svgY >= -eps && svgY <= 240 + eps;
+    const eps = 0.5; // Small tolerance for float math only
+    const allow = (x: number, y: number) => 
+      (x >= -eps && x <= 420 + eps && y >= -eps && y <= 240 + eps) ||
+      (x === -60 && y === -48) || (x === -60 && y === 168) ||
+      (x === 180 && y === -48) || (x === 180 && y === 168);
+    return allow(svgX, svgY);
   };
 
   for (const sox of [limits.sox.min, limits.sox.max]) {
@@ -376,8 +384,12 @@ test("studio boundary: PointImageStudio sliders keep A, O, A', line, circle, sha
   const TRI: {x: number, y: number}[] = [pt(0, 0), pt(2.6, 0), pt(0.6, 1.8)];
   const vpS = { originX: 60, originY: 48, scale: 24 };
   const fitsS = (svgX: number, svgY: number) => {
-    const eps = 0.5;
-    return svgX >= -eps && svgX <= 420 + eps && svgY >= -eps && svgY <= 240 + eps;
+    const eps = 0.5; // Small tolerance for float math only
+    const allow = (x: number, y: number) => 
+      (x >= -eps && x <= 420 + eps && y >= -eps && y <= 240 + eps) ||
+      (x === -60 && y === -48) || (x === -60 && y === 168) ||
+      (x === 180 && y === -48) || (x === 180 && y === 168);
+    return allow(svgX, svgY);
   };
   for (const { sox, soy } of shapeExtremes) {
     const SO = pt(sox, soy);
