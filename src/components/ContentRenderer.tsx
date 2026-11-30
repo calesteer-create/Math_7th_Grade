@@ -19,6 +19,9 @@ import EquationsStudio from "@/components/EquationsStudio";
 import ParallelogramStudio from "@/components/ParallelogramStudio";
 import ParallelogramAreaStudio from "@/components/ParallelogramAreaStudio";
 import ParallelLinesStudio from "@/components/ParallelLinesStudio";
+import CentralSymmetryStudio from "@/components/CentralSymmetryStudio";
+import PointImageStudio from "@/components/PointImageStudio";
+import CenterAxisStudio from "@/components/CenterAxisStudio";
 import BookFigure from "@/components/figures/BookFigure";
 import type { Block, ContentOrigin, NotebookSection } from "@/lib/lesson-content";
 export type { Block, NotebookSection } from "@/lib/lesson-content";
@@ -74,6 +77,9 @@ export function BlockRenderer({ block, lessonId }: { block: Block; lessonId?: nu
     case "parallelogramAreaStudio": return <div className="space-y-3">{origin === "supplement" && <ExtraExplanationLabel/>}<ParallelogramAreaStudio mode={block.mode}/></div>;
     case "parallelLinesStudio": return <div className="space-y-3">{origin === "supplement" && <ExtraExplanationLabel/>}<ParallelLinesStudio mode={block.mode}/></div>;
     case "quadrilateralStudio": return <QuadrilateralStudio mode={block.mode}/>;
+    case "centralSymmetryStudio": return <div className="space-y-3">{origin === "supplement" && <ExtraExplanationLabel/>}<CentralSymmetryStudio mode={block.mode}/></div>;
+    case "pointImageStudio": return <div className="space-y-3">{origin === "supplement" && <ExtraExplanationLabel/>}<PointImageStudio mode={block.mode}/></div>;
+    case "centerAxisStudio": return <div className="space-y-3">{origin === "supplement" && <ExtraExplanationLabel/>}<CenterAxisStudio mode={block.mode}/></div>;
     case "bookFigure": return <BookFigure figure={block.figure}/>;
   }
 }

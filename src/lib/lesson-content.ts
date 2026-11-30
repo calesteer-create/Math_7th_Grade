@@ -10,8 +10,11 @@ import { EQUATIONS_FIGURE_KINDS, EQUATIONS_STUDIO_MODES, type EquationsFigureKin
 import { PARALLELOGRAM_FIGURE_KINDS, PARALLELOGRAM_STUDIO_MODES, type ParallelogramFigureKind, type ParallelogramStudioMode } from "@/lib/parallelogram-symmetry";
 import { AREA_FIGURE_KINDS, AREA_STUDIO_MODES, type AreaFigureKind, type AreaStudioMode } from "@/lib/parallelogram-area";
 import { PARALLEL_FIGURE_KINDS, PARALLEL_STUDIO_MODES, type ParallelFigureKind, type ParallelStudioMode } from "@/lib/parallel-lines-transversal";
+import { CENTRAL_FIGURE_KINDS, CENTRAL_STUDIO_MODES, type CentralFigureKind, type CentralStudioMode } from "@/lib/central-symmetry";
+import { POINT_FIGURE_KINDS, POINT_STUDIO_MODES, type PointFigureKind, type PointStudioMode } from "@/lib/point-image";
+import { CENTER_AXIS_FIGURE_KINDS, CENTER_AXIS_STUDIO_MODES, type CenterAxisFigureKind, type CenterAxisStudioMode } from "@/lib/center-axis-symmetry";
 
-export type FigureKind = NaturalFigureKind | IntegerFigureKind | IntegersMulDivFigureKind | RationalFigureKind | OperationsFigureKind | CoordinateFigureKind | AlgebraFigureKind | EquationsFigureKind | ParallelogramFigureKind | AreaFigureKind | ParallelFigureKind | QuadFigureKind;
+export type FigureKind = NaturalFigureKind | IntegerFigureKind | IntegersMulDivFigureKind | RationalFigureKind | OperationsFigureKind | CoordinateFigureKind | AlgebraFigureKind | EquationsFigureKind | ParallelogramFigureKind | AreaFigureKind | ParallelFigureKind | QuadFigureKind | CentralFigureKind | PointFigureKind | CenterAxisFigureKind;
 export type ContentOrigin = "book" | "supplement";
 export const EXTRA_EXPLANATION_LABEL = "شرح إضافي للكتاب";
 
@@ -46,6 +49,9 @@ export type Block = Provenance & (
   | { kind: "parallelogramAreaStudio"; mode?: AreaStudioMode }
   | { kind: "parallelLinesStudio"; mode?: ParallelStudioMode }
   | { kind: "quadrilateralStudio"; mode: QuadMode }
+  | { kind: "centralSymmetryStudio"; mode?: CentralStudioMode }
+  | { kind: "pointImageStudio"; mode?: PointStudioMode }
+  | { kind: "centerAxisStudio"; mode?: CenterAxisStudioMode }
   | { kind: "bookFigure"; figure: FigureKind }
 );
 export type NotebookSection = { id: string; title: string; writingTask: string; blocks: Block[] };
@@ -54,10 +60,10 @@ export type NotebookSection = { id: string; title: string; writingTask: string; 
 // أثناء التحقق من المحتوى بدل أن يُعرض فراغًا أو يُتجاهل بصمت.
 export const CONTENT_BLOCK_KINDS = [
   "lead", "book", "explain", "def", "law", "example", "steps", "mistake", "note", "math",
-  "check", "summary", "activity", "exercise", "guide", "labtool", "naturalStudio", "integersStudio", "integersMulDivStudio", "rationalStudio", "operationsStudio", "coordinateStudio", "algebraStudio", "equationsStudio", "parallelogramStudio", "parallelogramAreaStudio", "parallelLinesStudio", "quadrilateralStudio", "bookFigure",
+  "check", "summary", "activity", "exercise", "guide", "labtool", "naturalStudio", "integersStudio", "integersMulDivStudio", "rationalStudio", "operationsStudio", "coordinateStudio", "algebraStudio", "equationsStudio", "parallelogramStudio", "parallelogramAreaStudio", "parallelLinesStudio", "quadrilateralStudio", "centralSymmetryStudio", "pointImageStudio", "centerAxisStudio", "bookFigure",
 ] as const;
 export type ContentBlockKind = (typeof CONTENT_BLOCK_KINDS)[number];
-export const FIGURE_KINDS = ["warmup", "counting", "numberLine", "placeValue", ...INTEGER_FIGURE_KINDS, ...INTEGER_MUL_DIV_FIGURE_KINDS, ...RATIONAL_FIGURE_KINDS, ...OPERATIONS_FIGURE_KINDS, ...COORDINATE_FIGURE_KINDS, ...ALGEBRA_FIGURE_KINDS, ...EQUATIONS_FIGURE_KINDS, ...PARALLELOGRAM_FIGURE_KINDS, ...AREA_FIGURE_KINDS, ...PARALLEL_FIGURE_KINDS, ...QUAD_FIGURE_KINDS] as const;
+export const FIGURE_KINDS = ["warmup", "counting", "numberLine", "placeValue", ...INTEGER_FIGURE_KINDS, ...INTEGER_MUL_DIV_FIGURE_KINDS, ...RATIONAL_FIGURE_KINDS, ...OPERATIONS_FIGURE_KINDS, ...COORDINATE_FIGURE_KINDS, ...ALGEBRA_FIGURE_KINDS, ...EQUATIONS_FIGURE_KINDS, ...PARALLELOGRAM_FIGURE_KINDS, ...AREA_FIGURE_KINDS, ...PARALLEL_FIGURE_KINDS, ...QUAD_FIGURE_KINDS, ...CENTRAL_FIGURE_KINDS, ...POINT_FIGURE_KINDS, ...CENTER_AXIS_FIGURE_KINDS] as const;
 export const LAB_TOOLS = ["fraction", "numberline", "equation", "triangle", "percent"] as const;
 export const STUDIO_MODES = ["full", "dots", "line", "places"] as const;
 export const INTEGER_STUDIO_MODES = ["full", "explorer", "addsub", "game", "simplify"] as const;
@@ -65,4 +71,4 @@ export const INTEGER_MUL_DIV_STUDIO_MODES = ["full", "pattern", "signcount", "sh
 export const RATIONAL_STUDIO_MODES = ["full", "builder", "line", "compare", "order", "decimal"] as const;
 export const OPERATIONS_STUDIO_MODES = ["full", "sci", "frac", "decimal", "power"] as const;
 export const COORDINATE_STUDIO_MODES = ["full", "explore", "plot", "quadrants"] as const;
-export { ALGEBRA_STUDIO_MODES, EQUATIONS_STUDIO_MODES, PARALLELOGRAM_STUDIO_MODES, AREA_STUDIO_MODES, PARALLEL_STUDIO_MODES };
+export { ALGEBRA_STUDIO_MODES, EQUATIONS_STUDIO_MODES, PARALLELOGRAM_STUDIO_MODES, AREA_STUDIO_MODES, PARALLEL_STUDIO_MODES, CENTRAL_STUDIO_MODES, POINT_STUDIO_MODES, CENTER_AXIS_STUDIO_MODES };

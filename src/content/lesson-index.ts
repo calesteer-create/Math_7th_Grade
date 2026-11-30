@@ -1,5 +1,8 @@
 import quadrilateral13 from "@/content/lesson-13.json";
 import quadrilateral12 from "@/content/lesson-12.json";
+import centralSymmetry14 from "@/content/lesson-14.json";
+import pointImage15 from "@/content/lesson-15.json";
+import centerAxis16 from "@/content/lesson-16.json";
 import lessonOne from "@/content/lesson-1.json";
 import lessonTwo from "@/content/lesson-2.json";
 import lessonThree from "@/content/lesson-3.json";
@@ -28,4 +31,7 @@ export const LESSON_CONTENT_INDEX: Record<string, unknown> = {
   "lesson-11.json": lessonEleven,
   "lesson-12.json": quadrilateral12,
   "lesson-13.json": quadrilateral13,
+  "lesson-14.json": centralSymmetry14,
+  "lesson-15.json": pointImage15,
+  "lesson-16.json": centerAxis16,
 };
