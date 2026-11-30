@@ -41,7 +41,7 @@ export default function CentralSymmetryStudio({ mode = "full" }: { mode?: "full"
   const inv = centralInvariants(shape, SO);
   const pairOk = isCentralPair(shape, inv.image, SO);
 
-  const vpR: SvgViewport = { originX: 180, originY: 122, scale: 11 };
+  const vpR: SvgViewport = { originX: 180, originY: 120, scale: 12 };
   const RO = pt(1.2, 0.8);
   const rotated = TRI.map(p => rotateAround(p, RO, angle));
   const half = TRI.map(p => rotatePoint(p, RO, 180));
@@ -50,12 +50,12 @@ export default function CentralSymmetryStudio({ mode = "full" }: { mode?: "full"
   const pRot = rotated.map(p => toSvg(p, vpR));
 
   // مقياس ونطاقات منزلقات تبقي A وO وA' داخل الإطار في كل الحالات الحدية.
-  const vpP: SvgViewport = { originX: 180, originY: 122, scale: 11 };
+  const vpP: SvgViewport = { originX: 180, originY: 120, scale: 12 };
   const pO = toSvg(O, vpP);
   const pA = toSvg(A, vpP);
   const pAp = toSvg(Ap, vpP);
 
-  const vpS: SvgViewport = { originX: 180, originY: 122, scale: 11 };
+  const vpS: SvgViewport = { originX: 180, originY: 120, scale: 12 };
   const pSO = toSvg(SO, vpS);
   const pShape = shape.map(p => toSvg(p, vpS));
   const pImg = inv.image.map(p => toSvg(p, vpS));
