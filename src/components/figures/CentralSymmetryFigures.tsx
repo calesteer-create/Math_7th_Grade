@@ -134,17 +134,20 @@ function LaunchZSvg() {
   const O = toSvg(LAUNCH_Z.O, vp);
   // الحرف Z ينطبق على نفسه بنصف دورة: الوضعان ① و② مقاطع متطابقة،
   // لذلك تُرسم المقاطع بشفافية ليظهر التداخل، مع سهم دوران حول O.
+  // الاتفاق في كل أشكال الانطلاقة: ① الأصل بالأحمر، ② الصورة بالأزرق،
+  // ويُعلَّم كل وضع عند نقطة مميّزة منه، والعلامتان عند طرفين متقابلين
+  // عبر O (z1[0] نظيره z2[0]) لا عند الركن نفسه.
   const arc = svgAngleArc(z1[0], O, z2[0], 34);
   return (
     <svg viewBox="0 0 420 230" className="mx-auto block w-full max-w-[420px]" role="img" aria-label="الحرف Z من الوضع 1 إلى الوضع 2 بدوران نصف دورة حول النقطة الحمراء">
       <rect x={10} y={10} width={400} height={210} rx={16} fill="#ffffff" stroke="#e2e8f0" />
       <defs><marker id="csZArrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#64748b" /></marker></defs>
-      <polyline points={svgPoints(z1)} fill="none" stroke="#1d4ed8" strokeOpacity={0.65} strokeWidth={4} strokeLinecap="round" strokeLinejoin="round" />
-      <polyline points={svgPoints(z2)} fill="none" stroke="#dc2626" strokeOpacity={0.65} strokeWidth={4} strokeLinecap="round" strokeLinejoin="round" />
+      <polyline points={svgPoints(z1)} fill="none" stroke="#dc2626" strokeOpacity={0.65} strokeWidth={4} strokeLinecap="round" strokeLinejoin="round" />
+      <polyline points={svgPoints(z2)} fill="none" stroke="#1d4ed8" strokeOpacity={0.65} strokeWidth={4} strokeLinecap="round" strokeLinejoin="round" />
       <path d={arc} fill="none" stroke="#64748b" strokeWidth={2} markerEnd="url(#csZArrow)" />
       <circle cx={O.x} cy={O.y} r={6} fill="#dc2626" stroke="#fff" strokeWidth={1.5} />
-      <text x={z1[0].x - 8} y={z1[0].y - 10} fill="#1d4ed8" fontSize={15} fontWeight={800}>②</text>
-      <text x={z2[3].x + 6} y={z2[3].y + 22} fill="#dc2626" fontSize={15} fontWeight={800}>①</text>
+      <text x={z1[0].x - 10} y={z1[0].y - 12} fill="#dc2626" fontSize={15} fontWeight={800}>①</text>
+      <text x={z2[0].x + 10} y={z2[0].y + 5} fill="#1d4ed8" fontSize={15} fontWeight={800}>②</text>
       <DiagramMath tex="O" x={O.x + 10} y={O.y - 22} width={26} height={24} fontSize={15} color="#dc2626" />
     </svg>
   );
@@ -157,6 +160,13 @@ function LaunchSevenSvg() {
   const a1 = LAUNCH_SEVEN.angle.map(p => toSvg(p, vp));
   const a2 = LAUNCH_SEVEN.angle2.map(p => toSvg(p, vp));
   const O = toSvg(LAUNCH_SEVEN.O, vp);
+  // الزاوية: a[0] رأسها وa[1] وa[2] طرفا ضلعيها، فتُرسَم بترتيب
+  // طرف ← رأس ← طرف؛ الترتيب الخام رأس ← طرف ← طرف يرسم وترًا زائفًا
+  // بين طرفي الضلعين لا ينتمي إلى الزاوية.
+  // العلامتان عند الرأسين المتقابلين عبر O (a1[0] نظيره a2[0])،
+  // وعلامتا الزاوية داخل لوحتها (إزاحة +330 كرسمها نفسه).
+  const a1Drawn = [a1[1], a1[0], a1[2]];
+  const a2Drawn = [a2[1], a2[0], a2[2]];
   return (
     <svg viewBox="0 0 660 230" className="mx-auto block w-full max-w-[660px]" role="img" aria-label="الرقم 7 والزاوية من الوضع 1 إلى الوضع 2 بدوران نصف دورة">
       <rect x={10} y={10} width={310} height={210} rx={16} fill="#ffffff" stroke="#e2e8f0" />
@@ -167,15 +177,15 @@ function LaunchSevenSvg() {
       <polyline points={svgPoints(s2)} fill="none" stroke="#1d4ed8" strokeWidth={4} strokeLinecap="round" strokeLinejoin="round" />
       {/* الزاوية في اللوحة الثانية (يمين الصفحة): إزاحة SVG تطابق إزاحة لوحة الرسم. */}
       <g transform="translate(330,0)">
-        <polyline points={svgPoints(a1)} fill="none" stroke="#dc2626" strokeWidth={3.5} strokeLinecap="round" strokeLinejoin="round" />
-        <polyline points={svgPoints(a2)} fill="none" stroke="#1d4ed8" strokeWidth={3.5} strokeLinecap="round" strokeLinejoin="round" />
+        <polyline points={svgPoints(a1Drawn)} fill="none" stroke="#dc2626" strokeWidth={3.5} strokeLinecap="round" strokeLinejoin="round" />
+        <polyline points={svgPoints(a2Drawn)} fill="none" stroke="#1d4ed8" strokeWidth={3.5} strokeLinecap="round" strokeLinejoin="round" />
       </g>
       <circle cx={O.x} cy={O.y} r={6} fill="#dc2626" stroke="#fff" strokeWidth={1.5} />
       <circle cx={O.x + 330} cy={O.y} r={6} fill="#dc2626" stroke="#fff" strokeWidth={1.5} />
       <text x={s1[0].x - 8} y={s1[0].y - 10} fill="#dc2626" fontSize={15} fontWeight={800}>①</text>
-      <text x={s2[2].x + 6} y={s2[2].y + 22} fill="#1d4ed8" fontSize={15} fontWeight={800}>②</text>
-      <text x={a1[0].x - 8} y={a1[0].y - 10} fill="#dc2626" fontSize={15} fontWeight={800}>①</text>
-      <text x={a2[2].x + 336} y={a2[2].y + 22} fill="#1d4ed8" fontSize={15} fontWeight={800}>②</text>
+      <text x={s2[0].x + 10} y={s2[0].y + 5} fill="#1d4ed8" fontSize={15} fontWeight={800}>②</text>
+      <text x={a1[0].x + 330 - 8} y={a1[0].y - 10} fill="#dc2626" fontSize={15} fontWeight={800}>①</text>
+      <text x={a2[0].x + 330 + 8} y={a2[0].y - 10} fill="#1d4ed8" fontSize={15} fontWeight={800}>②</text>
     </svg>
   );
 }
@@ -185,6 +195,8 @@ function LaunchESvg() {
   const e1 = LAUNCH_E.e1.map(p => toSvg(p, vp));
   const e2 = LAUNCH_E.e2.map(p => toSvg(p, vp));
   const O = toSvg(LAUNCH_E.O, vp);
+  // ① عند أعلى عمود الأصل e1[1]، و② عند نظيره e2[1] أسفل عمود الصورة:
+  // طرفان متقابلان عبر O، لا الركن العلوي نفسه الذي يشترك فيه الطرفان.
   return (
     <svg viewBox="0 0 420 230" className="mx-auto block w-full max-w-[420px]" role="img" aria-label="الحرف E من الوضع 1 إلى الوضع 2 بدوران نصف دورة حول النقطة الحمراء">
       <rect x={10} y={10} width={400} height={210} rx={16} fill="#ffffff" stroke="#e2e8f0" />
@@ -192,7 +204,7 @@ function LaunchESvg() {
       <polyline points={svgPoints(e2)} fill="none" stroke="#1d4ed8" strokeWidth={4} strokeLinecap="round" strokeLinejoin="round" />
       <circle cx={O.x} cy={O.y} r={6} fill="#dc2626" stroke="#fff" strokeWidth={1.5} />
       <text x={e1[1].x - 8} y={e1[1].y - 10} fill="#dc2626" fontSize={15} fontWeight={800}>①</text>
-      <text x={e2[8].x + 6} y={e2[8].y + 22} fill="#1d4ed8" fontSize={15} fontWeight={800}>②</text>
+      <text x={e2[1].x + 10} y={e2[1].y + 5} fill="#1d4ed8" fontSize={15} fontWeight={800}>②</text>
     </svg>
   );
 }
@@ -205,7 +217,8 @@ function LaunchSyriaSvg() {
       <text x={210} y={105} textAnchor="middle" fill="#dc2626" fontSize={64} fontWeight={800} letterSpacing={6}>SYRIA</text>
       <circle cx={O.x} cy={O.y} r={6} fill="#16a34a" stroke="#fff" strokeWidth={1.5} />
       <DiagramMath tex="O" x={O.x + 12} y={O.y - 24} width={26} height={24} fontSize={15} color="#16a34a" />
-      <text x={330} y={45} fill="#1e3a8a" fontSize={15} fontWeight={800}>①</text>
+      {/* الكلمة كلها في الوضع ① (② يرسمها الطالب)، فتُعلَّم فوق الكلمة متمركزةً لا في ركن الإطار. */}
+      <text x={210} y={40} textAnchor="middle" fill="#1e3a8a" fontSize={15} fontWeight={800}>①</text>
     </svg>
   );
 }
