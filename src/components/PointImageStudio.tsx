@@ -4,7 +4,7 @@ import { useState } from "react";
 import DiagramMath from "@/components/DiagramMath";
 import TeX from "@/components/TeX";
 import { pt, svgPoints, toSvg, type SvgViewport } from "@/lib/geometry-core";
-import { circleImage, lineImage, polygonImage, rayImage, segmentImage } from "@/lib/point-image";
+import { circleImage, lineImage, polygonImage, segmentImage } from "@/lib/point-image";
 
 type Tab = "point" | "line" | "circle" | "shape";
 const TABS: { id: Tab; label: string }[] = [
@@ -53,7 +53,6 @@ export default function PointImageStudio({ mode = "full" }: { mode?: "full" | "p
   const SO = pt(sox, soy);
   const triImg = polygonImage(TRI, SO);
   const seg = segmentImage(TRI[0], TRI[1], SO);
-  const ray = rayImage(TRI[0], TRI[1], SO);
 
   const vp: SvgViewport = { originX: 180, originY: 120, scale: 12 };
   const pO = toSvg(O, vp), pA = toSvg(A, vp), pAp = toSvg(Ap, vp);
