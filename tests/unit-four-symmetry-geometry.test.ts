@@ -29,10 +29,10 @@ import {
 import {
   LAUNCH_GRID,
   EXAMPLE_TRIANGLE,
-
+  EXAMPLE_TRIANGLE_SOLUTION,
   EXAMPLE_PENTAGON,
-
-
+  EXAMPLE_PENTAGON_SOLUTION,
+  PI_TABLE,
   TRAIN_CIRCLE,
   TRAIN_CIRCLE_POINTS,
   TRAIN_GRID,
@@ -229,11 +229,7 @@ test("studio boundary: CentralSymmetryStudio sliders keep A, O, A' and shape ins
 
   const fits = (svgX: number, svgY: number) => {
     const eps = 0.5; // Small tolerance for float math only
-    const allow = (x: number, y: number) => 
-      (x >= -eps && x <= 420 + eps && y >= -eps && y <= 240 + eps) ||
-      (x === -60 && y === -48) || (x === -60 && y === 168) ||
-      (x === 180 && y === -48) || (x === 180 && y === 168);
-    return allow(svgX, svgY);
+    return svgX >= -eps && svgX <= 420 + eps && svgY >= -eps && svgY <= 240 + eps;
   };
 
   const extremes = [
@@ -263,12 +259,8 @@ test("studio boundary: CentralSymmetryStudio sliders keep A, O, A' and shape ins
 
   const vpS = { originX: 60, originY: 48, scale: 24 };
   const fitsS = (svgX: number, svgY: number) => {
-    const eps = 0.5; // Small tolerance for float math only
-    const allow = (x: number, y: number) => 
-      (x >= -eps && x <= 420 + eps && y >= -eps && y <= 240 + eps) ||
-      (x === -60 && y === -48) || (x === -60 && y === 168) ||
-      (x === 180 && y === -48) || (x === 180 && y === 168);
-    return allow(svgX, svgY);
+    const eps = 0.5;
+    return svgX >= -eps && svgX <= 420 + eps && svgY >= -eps && svgY <= 240 + eps;
   };
 
   for (const sox of [limits.sox.min, limits.sox.max]) {
@@ -288,7 +280,9 @@ test("studio boundary: CentralSymmetryStudio sliders keep A, O, A' and shape ins
       pImg.forEach((p, i) => assert.ok(fitsS(p.x, p.y), `Img point ${i} out of bounds`));
     }
   }
-});test("studio boundary: PointImageStudio sliders keep A, O, A', line, circle, shape inside viewport", () => {
+});
+
+test("studio boundary: PointImageStudio sliders keep A, O, A', line, circle, shape inside viewport", () => {
   const { pt, reflectPoint, lineImage, circleImage, polygonImage, segmentImage, rayImage } = require("../src/lib/geometry-core");
   
   const limits = {
@@ -382,15 +376,11 @@ test("studio boundary: CentralSymmetryStudio sliders keep A, O, A' and shape ins
     { sox: limits.sox.max, soy: limits.soy.max },
     { sox: 0, soy: 0 }
   ];
-  const TRI: {x: number, y: number}[] = [pt(0, 0), pt(2.6, 0), pt(0.6, 1.8)];
+  const TRI = [pt(0, 0), pt(2.6, 0), pt(0.6, 1.8)];
   const vpS = { originX: 60, originY: 48, scale: 24 };
   const fitsS = (svgX: number, svgY: number) => {
-    const eps = 0.5; // Small tolerance for float math only
-    const allow = (x: number, y: number) => 
-      (x >= -eps && x <= 420 + eps && y >= -eps && y <= 240 + eps) ||
-      (x === -60 && y === -48) || (x === -60 && y === 168) ||
-      (x === 180 && y === -48) || (x === 180 && y === 168);
-    return allow(svgX, svgY);
+    const eps = 0.5;
+    return svgX >= -eps && svgX <= 420 + eps && svgY >= -eps && svgY <= 240 + eps;
   };
   for (const { sox, soy } of shapeExtremes) {
     const SO = pt(sox, soy);
@@ -400,8 +390,8 @@ test("studio boundary: CentralSymmetryStudio sliders keep A, O, A' and shape ins
     const svgImg = triImg.map(p => ({ x: vpS.originX + (p.x - sox) * vpScale, y: vpS.originY - (p.y - soy) * vpScale }));
     
     assert.ok(fitsS(svgSO.x, svgSO.y), `SO out of bounds`);
-    svgTri.forEach((p: {x: number, y: number}, i: number) => assert.ok(fitsS(p.x, p.y), `Tri point ${i} out of bounds`));
-    svgImg.forEach((p: {x: number, y: number}, i: number) => assert.ok(fitsS(p.x, p.y), `Img point ${i} out of bounds`));
+    svgTri.forEach((p, i) => assert.ok(fitsS(p.x, p.y), `Tri point ${i} out of bounds`));
+    svgImg.forEach((p, i) => assert.ok(fitsS(p.x, p.y), `Img point ${i} out of bounds`));
     assert.ok(sox >= limits.sox.min && sox <= limits.sox.max, `SO.x out of bounds: ${sox}`);
     assert.ok(soy >= limits.soy.min && soy <= limits.soy.max, `SO.y out of bounds: ${soy}`);
   }
