@@ -206,7 +206,7 @@ test("lesson 16: digit symmetry is computed from the drawn line glyphs", () => {
 });
 
 // --- BOUNDARY TESTS: use the same absolute-coordinate transform as the rendered SVGs ---
-const STUDIO_VIEWPORT: SvgViewport = { originX: 180, originY: 120, scale: 12 };
+const STUDIO_VIEWPORT: SvgViewport = { originX: 180, originY: 122, scale: 11 };
 const VIEWBOX = { width: 420, height: 240 };
 const fitsSvgPoint = (p: { x: number; y: number }, margin = 0) =>
   p.x >= margin && p.x <= VIEWBOX.width - margin &&
