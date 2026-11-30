@@ -39,7 +39,6 @@ import {
   lineImage,
   polygonImage,
   rayImage,
-  segmentImage,
 } from "../src/lib/point-image";
 
 const within = (actual: number, expected: number, eps = 1e-8) => assert.ok(Math.abs(actual - expected) <= eps, `${actual} ≉ ${expected}`);
