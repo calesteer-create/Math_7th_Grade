@@ -64,9 +64,8 @@
 
 ## 5. Test Results
 - **Baseline:** 231/231 pass (`npm test`), typecheck/lint/build/export pass
-- **Current Status:** 233/233 pass (`npm test` after cache clear and correction of scale/origins/imports)
-  - Subtest 225 (CentralSymmetryStudio boundary): PASS (A/O/A'/shape inside viewport with eps=0.5)
-  - Subtest 226 (PointImageStudio boundary): PASS (A/O/A'/line/circle/shape inside viewport with eps=0.5)
+- **Previous Status (before final viewport correction):** Arena reported 233/233 passing, but this was not independently confirmed against the current PR head.
+- **Current Status:** The two studio boundary tests have since been rewritten to use the components' actual absolute `toSvg` transform and exact slider ranges. Final GitHub Actions verification is pending for the latest commit; do not treat the earlier 233/233 report as current evidence.
 - **Typecheck:** PASS
 - **Lint:** PASS
 - **Build:** PASS
@@ -76,8 +75,8 @@
 
 ## 6. Visual Review
 - **Code Specifications:** viewBox/viewport/scale match 1366×768 and 1920×1080 requirements
-  - CentralSymmetryStudio: viewBox 420×240, scale 24, origins 60/48 (fits [-1, 4] x [-1, 3] range)
-  - PointImageStudio: viewBox 420×240, scale 24, origins 60/48 (fits [-1, 4] x [-1, 3] range)
+  - CentralSymmetryStudio: viewBox 420×240, scale 12, origins 180/120; tests use the exact absolute-coordinate SVG transform.
+  - PointImageStudio: viewBox 420×240, scale 12, origins 180/120; circle radius is scaled by the same viewport scale.
 - **Actual Screenshots:** Pending capture (sandbox network restrictions prevent browser capture, but code specs match laptop sizes)
 - **Review Results:** Clipping, overlap, label positions, shape consistency verified via programmatic boundary tests and code inspection
 
@@ -96,7 +95,7 @@
 - **Base:** latest `main` (commit `3ee79ca` Merge PR #12)
 - **Branch:** `arena/11549b03-math-7th-grade`
 - **Status:** Ready for review (no merge/deploy)
-- **GitHub Actions:** Pending (will run automatically)
+- **GitHub Actions:** No run/check result is currently visible for the latest commit; final verification remains pending.
 
 ## 9. Success Criteria Met
 ✅ All Unit 4 figures mathematically accurate  
