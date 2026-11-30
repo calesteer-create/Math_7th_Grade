@@ -206,7 +206,7 @@ test("lesson 16: digit symmetry is computed from the drawn line glyphs", () => {
 });
 
 // --- BOUNDARY TESTS: use the same absolute-coordinate transform as the rendered SVGs ---
-const STUDIO_VIEWPORT: SvgViewport = { originX: 180, originY: 122, scale: 11 };
+const STUDIO_VIEWPORT: SvgViewport = { originX: 180, originY: 120, scale: 12 };
 const VIEWBOX = { width: 420, height: 240 };
 const fitsSvgPoint = (p: { x: number; y: number }, margin = 0) =>
   p.x >= margin && p.x <= VIEWBOX.width - margin &&
@@ -263,7 +263,7 @@ test("studio boundary: PointImageStudio renders point, line, circle and triangle
   for (const ox of [-1, 4]) for (const oy of [-1, 3]) for (const radius of [0.6, 1.8]) {
     const I = pt(1, 1.2), O = pt(ox, oy), image = circleImage(I, radius, O);
     for (const [name, center] of [["I", I], ["I'", image.imageCenter]] as const) {
-      const svg = toSvg(center, vp), svgRadius = radius * vp.scale * 2;
+      const svg = toSvg(center, vp), svgRadius = radius * vp.scale;
       assert.ok(svg.x - svgRadius >= 8 && svg.x + svgRadius <= VIEWBOX.width - 8, name + " circle clipped horizontally");
       assert.ok(svg.y - svgRadius >= 8 && svg.y + svgRadius <= VIEWBOX.height - 8, name + " circle clipped vertically");
     }
