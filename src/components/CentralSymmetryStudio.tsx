@@ -3,7 +3,7 @@
 import { useState } from "react";
 import DiagramMath from "@/components/DiagramMath";
 import TeX from "@/components/TeX";
-import { pt, rotatePoint, svgPoints, toSvg, type SvgViewport } from "@/lib/geometry-core";
+import { pt, svgPoints, toSvg, type SvgViewport } from "@/lib/geometry-core";
 import { centralInvariants, isCentralPair, rotateAround } from "@/lib/central-symmetry";
 
 type Tab = "rotate" | "point" | "shape";
@@ -44,7 +44,6 @@ export default function CentralSymmetryStudio({ mode = "full" }: { mode?: "full"
   const vpR: SvgViewport = { originX: 180, originY: 120, scale: 12 };
   const RO = pt(1.2, 0.8);
   const rotated = TRI.map(p => rotateAround(p, RO, angle));
-  const half = TRI.map(p => rotatePoint(p, RO, 180));
   const pRO = toSvg(RO, vpR);
   const pTri = TRI.map(p => toSvg(p, vpR));
   const pRot = rotated.map(p => toSvg(p, vpR));
