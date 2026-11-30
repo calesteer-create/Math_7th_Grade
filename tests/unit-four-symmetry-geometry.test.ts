@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
-import { dist, isMidpoint, pt, reflectPoint } from "../src/lib/geometry-core";
+import { dist, isMidpoint, pt, reflectPoint, toSvg, type SvgViewport } from "../src/lib/geometry-core";
 import {
   CHECK_SHAPE,
   DIGIT_STROKES,
@@ -14,13 +14,30 @@ import {
   isCenterOfSymmetry,
   verifyCenter,
 } from "../src/lib/center-axis-symmetry";
-import { TRAIN_PENTAGON, centralInvariants } from "../src/lib/central-symmetry";
+import {
+  CHECK_HOUSE,
+  LAUNCH_E,
+  LAUNCH_SEVEN,
+  LAUNCH_SYRIA,
+  LAUNCH_Z,
+  RECALL_MIRROR,
+  RECALL_RECTANGLE,
+  RECALL_TRIANGLES,
+  TRAIN_PENTAGON,
+  centralInvariants,
+} from "../src/lib/central-symmetry";
 import {
   LAUNCH_GRID,
+  EXAMPLE_TRIANGLE,
+  EXAMPLE_PENTAGON,
   TRAIN_CIRCLE,
   TRAIN_CIRCLE_POINTS,
   TRAIN_GRID,
+  TRAIN_LINE,
+  TRAIN_RAY,
   circleImage,
+  lineImage,
+  polygonImage,
   rayImage,
 } from "../src/lib/point-image";
 
@@ -57,7 +74,8 @@ test("lesson 14: pentagon correspondence follows the printed BC and CD givens", 
 });
 
 test("lesson 15: source-grid examples use exact central images", () => {
-  for (const { A, B, C, O, Ap, Bp, Cp } of [TRAIN_GRID]) {
+  const mGrid = TRAIN_GRID;
+  for (const { A, B, C, O, Ap, Bp, Cp } of [mGrid]) {
     assert.ok(isMidpoint(O, A, Ap));
     assert.ok(isMidpoint(O, B, Bp));
     assert.ok(isMidpoint(O, C, Cp));
@@ -179,8 +197,83 @@ test("lesson 16: digit symmetry is computed from the drawn line glyphs", () => {
   assert.deepEqual(DIGIT_SYMMETRY["1"].axes, ["horizontal", "vertical"]);
   assert.deepEqual(DIGIT_SYMMETRY["7"].axes, []);
   assert.equal(DIGIT_SYMMETRY["7"].center, false);
+  assert.equal(DIGIT_SYMMETRY["7"].axis, false);
   assert.equal(DIGIT_SYMMETRY["2"].center, true);
   assert.equal(DIGIT_SYMMETRY["2"].axis, false);
   assert.equal(DIGIT_SYMMETRY["5"].center, true);
   assert.equal(DIGIT_SYMMETRY["5"].axis, false);
+});
+
+// --- BOUNDARY TESTS: use the same absolute-coordinate transform as the rendered SVGs ---
+const STUDIO_VIEWPORT: SvgViewport = { originX: 180, originY: 120, scale: 12 };
+const VIEWBOX = { width: 420, height: 240 };
+const fitsSvgPoint = (p: { x: number; y: number }, margin = 0) =>
+  p.x >= margin && p.x <= VIEWBOX.width - margin &&
+  p.y >= margin && p.y <= VIEWBOX.height - margin;
+
+test("studio boundary: CentralSymmetryStudio renders every point and reflected shape inside the SVG", () => {
+  const values = [-1, 4], ordinates = [-1, 3];
+  for (const ax of values) for (const ay of ordinates) for (const ox of values) for (const oy of ordinates) {
+    const A = pt(ax, ay), O = pt(ox, oy), Ap = reflectPoint(A, O);
+    for (const [name, point] of [["A", A], ["O", O], ["A'", Ap]] as const) {
+      assert.ok(fitsSvgPoint(toSvg(point, STUDIO_VIEWPORT), 8), name + " clipped at A(" + ax + "," + ay + ") O(" + ox + "," + oy + ")");
+    }
+    assert.ok(Math.abs((A.x + Ap.x) / 2 - O.x) < 1e-8);
+    assert.ok(Math.abs((A.y + Ap.y) / 2 - O.y) < 1e-8);
+  }
+  const shapes = [
+    [pt(0, 0), pt(2.4, 0), pt(0.5, 1.7)],
+    [pt(0, 0), pt(3, 0), pt(2.2, 1.2), pt(0.6, 1.2)],
+    [pt(0, 0), pt(2, 0), pt(2, 0.8), pt(0.8, 0.8), pt(0.8, 2), pt(0, 2)],
+  ];
+  for (const sox of [-1, 3]) for (const soy of [-1, 3]) {
+    const O = pt(sox, soy);
+    assert.ok(fitsSvgPoint(toSvg(O, STUDIO_VIEWPORT), 8), "shape center clipped");
+    for (const shape of shapes) {
+      const image = shape.map(point => reflectPoint(point, O));
+      for (const [i, point] of [...shape, ...image].entries()) {
+        assert.ok(fitsSvgPoint(toSvg(point, STUDIO_VIEWPORT), 8), "shape vertex " + i + " clipped at center (" + sox + "," + soy + ")");
+      }
+    }
+  }
+});
+
+test("studio boundary: PointImageStudio renders point, line, circle and triangle extremes inside the SVG", () => {
+  const vp = STUDIO_VIEWPORT;
+  for (const ax of [0, 3.5]) for (const ay of [-1, 3]) for (const ox of [-1, 4]) for (const oy of [-1, 3]) {
+    const A = pt(ax, ay), O = pt(ox, oy), Ap = reflectPoint(A, O);
+    for (const [name, point] of [["A", A], ["O", O], ["A'", Ap]] as const) {
+      assert.ok(fitsSvgPoint(toSvg(point, vp), 8), name + " clipped at A(" + ax + "," + ay + ") O(" + ox + "," + oy + ")");
+    }
+    assert.ok(Math.abs((A.x + Ap.x) / 2 - O.x) < 1e-8);
+    assert.ok(Math.abs((A.y + Ap.y) / 2 - O.y) < 1e-8);
+  }
+  for (const lox of [0.5, 3]) for (const loy of [-1, 3]) for (const deg of [-45, 45]) {
+    const center = pt(lox, loy), radians = deg * Math.PI / 180;
+    const direction = pt(Math.cos(radians), Math.sin(radians));
+    const a = pt(center.x - direction.x * 2.5, center.y - direction.y * 2.5);
+    const b = pt(center.x + direction.x * 2.5, center.y + direction.y * 2.5);
+    const image = lineImage(a, b, center);
+    for (const [name, point] of [["O", center], ["d.A", a], ["d.B", b], ["d'.A", image.ap], ["d'.B", image.bp]] as const) {
+      assert.ok(fitsSvgPoint(toSvg(point, vp), 8), name + " clipped at line center (" + lox + "," + loy + ")");
+    }
+    assert.equal(image.parallel, true);
+  }
+  for (const ox of [-1, 4]) for (const oy of [-1, 3]) for (const radius of [0.6, 1.8]) {
+    const I = pt(1, 1.2), O = pt(ox, oy), image = circleImage(I, radius, O);
+    for (const [name, center] of [["I", I], ["I'", image.imageCenter]] as const) {
+      const svg = toSvg(center, vp), svgRadius = radius * vp.scale;
+      assert.ok(svg.x - svgRadius >= 8 && svg.x + svgRadius <= VIEWBOX.width - 8, name + " circle clipped horizontally");
+      assert.ok(svg.y - svgRadius >= 8 && svg.y + svgRadius <= VIEWBOX.height - 8, name + " circle clipped vertically");
+    }
+    assert.equal(image.imageR, radius);
+  }
+  const triangle = [pt(0, 0), pt(2.6, 0), pt(0.6, 1.8)];
+  for (const sox of [-1, 3]) for (const soy of [0.7, 2]) {
+    const O = pt(sox, soy), image = polygonImage(triangle, O);
+    for (const [i, point] of [...triangle, ...image].entries()) {
+      assert.ok(fitsSvgPoint(toSvg(point, vp), 8), "triangle vertex " + i + " clipped at center (" + sox + "," + soy + ")");
+    }
+    assert.ok(fitsSvgPoint(toSvg(O, vp), 8), "triangle center clipped");
+  }
 });

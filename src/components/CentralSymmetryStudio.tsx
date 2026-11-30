@@ -3,7 +3,7 @@
 import { useState } from "react";
 import DiagramMath from "@/components/DiagramMath";
 import TeX from "@/components/TeX";
-import { pt, rotatePoint, svgPoints, toSvg, type SvgViewport } from "@/lib/geometry-core";
+import { pt, svgPoints, toSvg, type SvgViewport } from "@/lib/geometry-core";
 import { centralInvariants, isCentralPair, rotateAround } from "@/lib/central-symmetry";
 
 type Tab = "rotate" | "point" | "shape";
@@ -26,7 +26,7 @@ export default function CentralSymmetryStudio({ mode = "full" }: { mode?: "full"
   const [ax, setAx] = useState(2.2);
   const [ay, setAy] = useState(1.6);
   const [ox, setOx] = useState(1.2);
-  const [oy, setOy] = useState(0.8);
+  const [oy, setOy] = useState(1.0);
   const [shapeIdx, setShapeIdx] = useState(0);
   const [sox, setSox] = useState(1.5);
   const [soy, setSoy] = useState(1);
@@ -41,20 +41,20 @@ export default function CentralSymmetryStudio({ mode = "full" }: { mode?: "full"
   const inv = centralInvariants(shape, SO);
   const pairOk = isCentralPair(shape, inv.image, SO);
 
-  const vpR: SvgViewport = { originX: 150, originY: 200, scale: 52 };
+  const vpR: SvgViewport = { originX: 180, originY: 120, scale: 12 };
   const RO = pt(1.2, 0.8);
   const rotated = TRI.map(p => rotateAround(p, RO, angle));
-  const half = TRI.map(p => rotatePoint(p, RO, 180));
   const pRO = toSvg(RO, vpR);
   const pTri = TRI.map(p => toSvg(p, vpR));
   const pRot = rotated.map(p => toSvg(p, vpR));
 
-  const vpP: SvgViewport = { originX: 150, originY: 200, scale: 52 };
+  // مقياس ونطاقات منزلقات تبقي A وO وA' داخل الإطار في كل الحالات الحدية.
+  const vpP: SvgViewport = { originX: 180, originY: 120, scale: 12 };
   const pO = toSvg(O, vpP);
   const pA = toSvg(A, vpP);
   const pAp = toSvg(Ap, vpP);
 
-  const vpS: SvgViewport = { originX: 130, originY: 210, scale: 48 };
+  const vpS: SvgViewport = { originX: 180, originY: 120, scale: 12 };
   const pSO = toSvg(SO, vpS);
   const pShape = shape.map(p => toSvg(p, vpS));
   const pImg = inv.image.map(p => toSvg(p, vpS));
@@ -108,7 +108,7 @@ export default function CentralSymmetryStudio({ mode = "full" }: { mode?: "full"
               <circle cx={pAp.x} cy={pAp.y} r={6} fill="#dc2626" stroke="#fff" strokeWidth={1.5} />
               <circle cx={pO.x} cy={pO.y} r={6} fill="#0f766e" stroke="#fff" strokeWidth={1.5} />
               <DiagramMath tex="A" x={pA.x + 8} y={pA.y - 22} width={24} height={22} fontSize={14} color="#1d4ed8" />
-              <DiagramMath tex="A'" x={pAp.x - 26} y={pAp.y + 4} width={28} height={22} fontSize={14} color="#dc2626" />
+              <DiagramMath tex="A'" x={pAp.x - 26} y={pAp.y - 22} width={28} height={22} fontSize={14} color="#dc2626" />
               <DiagramMath tex="O" x={pO.x + 8} y={pO.y - 22} width={24} height={22} fontSize={14} color="#0f766e" />
             </svg>
           </div>
@@ -145,7 +145,7 @@ export default function CentralSymmetryStudio({ mode = "full" }: { mode?: "full"
               ))}
             </div>
             <div className="grid grid-cols-2 gap-3">
-              <label className="block text-xs font-extrabold text-slate-700">فاصلة O<input aria-label="فاصلة مركز الشكل" type="range" min={-1} max={4} step={0.1} value={sox} onChange={e => setSox(Number(e.target.value))} className="mt-2 w-full accent-violet-600" dir="ltr" /></label>
+              <label className="block text-xs font-extrabold text-slate-700">فاصلة O<input aria-label="فاصلة مركز الشكل" type="range" min={-1} max={3} step={0.1} value={sox} onChange={e => setSox(Number(e.target.value))} className="mt-2 w-full accent-violet-600" dir="ltr" /></label>
               <label className="block text-xs font-extrabold text-slate-700">ترتيب O<input aria-label="ترتيب مركز الشكل" type="range" min={-1} max={3} step={0.1} value={soy} onChange={e => setSoy(Number(e.target.value))} className="mt-2 w-full accent-violet-600" dir="ltr" /></label>
             </div>
             <div className="rounded-2xl border border-emerald-200 bg-emerald-50/70 p-4 text-xs leading-6 text-slate-800 space-y-1.5">

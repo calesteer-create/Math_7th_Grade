@@ -57,13 +57,16 @@ export function mirrorAcrossVertical(poly: readonly Pt[], axisX: number): Pt[] {
 /** مثلث قائم غير متساوي الساقين يُستعمل في تذكّر الدوران. */
 export const TRIANGLE_SHAPE: readonly Pt[] = [pt(0, 0), pt(1.3, 0), pt(0.25, 1.0)];
 
-/** ص 68 س1: ثلاثة أزواج — (1) مرآة صحيحة، (2) إزاحة (ليست مرآة)، (3) دوران 180° (ليست مرآة). */
+/** ص 68 س1: ثلاثة أزواج — (1) مرآة صحيحة، (2) إزاحة (ليست مرآة)، (3) دوران 180° (ليست مرآة).
+ * إحداثيات محلية لكل لوحة (اللوحات تُرسم بإزاحة SVG): الشكل الأيسر x∈[0,1.1]،
+ * والمحور x=1.5 بين الشكلين، والشكل الثاني x∈[2.2,3.3] داخل اللوحة. */
 export const RECALL_MIRROR = (() => {
   const axisX = 1.5;
   const left = L_SHAPE.map(p => pt(p.x, p.y));
   const mirrored = mirrorAcrossVertical(L_SHAPE, axisX);
   const shifted = L_SHAPE.map(p => pt(p.x + 2.2, p.y));
-  const rotated = L_SHAPE.map(p => reflectPoint(p, pt(2.75, 0.55)));
+  // مركز الدوران منتصف المسافة بين الشكلين (1.65,0.55) ليقع النظير في اللوحة الثالثة.
+  const rotated = L_SHAPE.map(p => reflectPoint(p, pt(1.65, 0.55)));
   return { axisX, left, mirrored, shifted, rotated };
 })();
 
@@ -78,15 +81,16 @@ export const RECALL_RECTANGLE = (() => {
   return { rect, midH, midV, diag1, diag2 };
 })();
 
-/** ص 68 س3: ثلاثة أزواج مثلثات — (1) دوران 180° صحيح، (2) مرآة، (3) إزاحة. */
+/** ص 68 س3: ثلاثة أزواج مثلثات — (1) دوران 180° صحيح، (2) مرآة، (3) إزاحة.
+ * كل زوج بإحداثيات محلية x∈[0,3.3] داخل لوحته؛ الرسم يزيح اللوحتين 2 و3 بـ SVG. */
 export const RECALL_TRIANGLES = (() => {
   const center = pt(1.6, 0.5);
   const t1 = TRIANGLE_SHAPE.map(p => pt(p.x, p.y));
   const t1r = TRIANGLE_SHAPE.map(p => reflectPoint(p, center));
-  const t2 = TRIANGLE_SHAPE.map(p => pt(p.x + 3.6, p.y));
-  const t2m = mirrorAcrossVertical(t2, 4.25);
-  const t3 = TRIANGLE_SHAPE.map(p => pt(p.x + 6.4, p.y));
-  const t3s = TRIANGLE_SHAPE.map(p => pt(p.x + 8.0, p.y + 0.9));
+  const t2 = TRIANGLE_SHAPE.map(p => pt(p.x, p.y));
+  const t2m = mirrorAcrossVertical(t2, 1.65);
+  const t3 = TRIANGLE_SHAPE.map(p => pt(p.x, p.y));
+  const t3s = TRIANGLE_SHAPE.map(p => pt(p.x + 1.6, p.y + 0.9));
   return { center, t1, t1r, t2, t2m, t3, t3s };
 })();
 

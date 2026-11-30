@@ -2,7 +2,7 @@
 
 import DiagramMath from "@/components/DiagramMath";
 import FigureFrame from "@/components/figures/FigureFrame";
-import { pt, svgPoints, svgTickMarks, toSvg, type Pt, type SvgViewport } from "@/lib/geometry-core";
+import { dist, pt, svgPoints, svgTickMarks, toSvg, type Pt, type SvgViewport } from "@/lib/geometry-core";
 import {
   EXAMPLE_PENTAGON,
   EXAMPLE_TRIANGLE,
@@ -68,15 +68,17 @@ function TableSvg() {
           <text x={p.x + 80} y={30} textAnchor="middle" fill="#1e3a8a" fontSize={12} fontWeight={800}>{p.title}</text>
         </g>
       ))}
-      {/* دائرة */}
+      {/* دائرة: الدائرتان داخل اللوحة، وO منتصف القطعة I-I' */}
       <g>
-        <circle cx={88} cy={105} r={38} fill="#eff6ff" stroke="#1d4ed8" strokeWidth={2.2} />
-        <circle cx={88} cy={105} r={3.5} fill="#1e3a8a" />
-        <circle cx={150} cy={150} r={38} fill="#fef2f2" stroke="#dc2626" strokeWidth={2.2} />
-        <circle cx={150} cy={150} r={3.5} fill="#dc2626" />
-        <line x1={88} y1={105} x2={150} y2={150} stroke="#64748b" strokeWidth={1.4} strokeDasharray="5 4" />
-        <DiagramMath tex="I" x={70} y={82} width={22} height={20} fontSize={13} color="#1e3a8a" />
-        <DiagramMath tex="I'" x={132} y={128} width={26} height={20} fontSize={13} color="#dc2626" />
+        <circle cx={70} cy={100} r={30} fill="#eff6ff" stroke="#1d4ed8" strokeWidth={2.2} />
+        <circle cx={70} cy={100} r={3.5} fill="#1e3a8a" />
+        <circle cx={110} cy={140} r={30} fill="#fef2f2" stroke="#dc2626" strokeWidth={2.2} />
+        <circle cx={110} cy={140} r={3.5} fill="#dc2626" />
+        <line x1={70} y1={100} x2={110} y2={140} stroke="#64748b" strokeWidth={1.4} strokeDasharray="5 4" />
+        <circle cx={90} cy={120} r={4} fill="#0f766e" stroke="#fff" strokeWidth={1.2} />
+        <DiagramMath tex="I" x={52} y={78} width={22} height={20} fontSize={13} color="#1e3a8a" />
+        <DiagramMath tex="I'" x={116} y={118} width={26} height={20} fontSize={13} color="#dc2626" />
+        <DiagramMath tex="O" x={94} y={100} width={22} height={20} fontSize={13} color="#0f766e" />
       </g>
       {/* قطعة */}
       <g>
@@ -89,15 +91,17 @@ function TableSvg() {
         <DiagramMath tex="A'" x={300} y={152} width={26} height={20} fontSize={13} color="#dc2626" />
         <DiagramMath tex="B'" x={230} y={62} width={26} height={20} fontSize={13} color="#dc2626" />
       </g>
-      {/* نصف مستقيم */}
+      {/* نصف مستقيم: O منتصف القطعتين A-A' وX-X' */}
       <g>
-        <line x1={380} y1={140} x2={470} y2={80} stroke="#1d4ed8" strokeWidth={3} strokeLinecap="round" />
-        <line x1={520} y1={70} x2={430} y2={130} stroke="#dc2626" strokeWidth={3} strokeLinecap="round" />
-        <circle cx={380} cy={140} r={4} fill="#1e3a8a" /><circle cx={520} cy={70} r={4} fill="#dc2626" />
-        <DiagramMath tex="A" x={362} y={142} width={22} height={20} fontSize={13} color="#1e3a8a" />
-        <DiagramMath tex="X" x={470} y={62} width={22} height={20} fontSize={13} color="#1e3a8a" />
-        <DiagramMath tex="A'" x={520} y={72} width={26} height={20} fontSize={13} color="#dc2626" />
-        <DiagramMath tex="X'" x={410} y={132} width={26} height={20} fontSize={13} color="#dc2626" />
+        <line x1={370} y1={140} x2={450} y2={80} stroke="#1d4ed8" strokeWidth={3} strokeLinecap="round" />
+        <line x1={490} y1={70} x2={410} y2={130} stroke="#dc2626" strokeWidth={3} strokeLinecap="round" />
+        <circle cx={370} cy={140} r={4} fill="#1e3a8a" /><circle cx={490} cy={70} r={4} fill="#dc2626" />
+        <circle cx={430} cy={105} r={4} fill="#0f766e" stroke="#fff" strokeWidth={1.2} />
+        <DiagramMath tex="A" x={352} y={142} width={22} height={20} fontSize={13} color="#1e3a8a" />
+        <DiagramMath tex="X" x={426} y={62} width={22} height={20} fontSize={13} color="#1e3a8a" />
+        <DiagramMath tex="A'" x={462} y={72} width={26} height={20} fontSize={13} color="#dc2626" />
+        <DiagramMath tex="X'" x={384} y={132} width={26} height={20} fontSize={13} color="#dc2626" />
+        <DiagramMath tex="O" x={438} y={87} width={22} height={20} fontSize={13} color="#0f766e" />
       </g>
       {/* مستقيم */}
       <g>
@@ -106,9 +110,10 @@ function TableSvg() {
         <DiagramMath tex="d" x={620} y={60} width={22} height={20} fontSize={13} color="#1e3a8a" />
         <DiagramMath tex="d'" x={620} y={142} width={26} height={20} fontSize={13} color="#dc2626" />
       </g>
-      <circle cx={255} cy={110} r={4} fill="#0f766e" />
-      <circle cx={475} cy={105} r={4} fill="#0f766e" />
-      <circle cx={585} cy={105} r={4} fill="#0f766e" />
+      <circle cx={255} cy={110} r={4} fill="#0f766e" stroke="#fff" strokeWidth={1.2} />
+      <DiagramMath tex="O" x={263} y={92} width={22} height={20} fontSize={13} color="#0f766e" />
+      <circle cx={585} cy={105} r={4} fill="#0f766e" stroke="#fff" strokeWidth={1.2} />
+      <DiagramMath tex="O" x={593} y={87} width={22} height={20} fontSize={13} color="#0f766e" />
     </svg>
   );
 }
@@ -117,7 +122,8 @@ function ExampleTriangleSvg() {
   const m = EXAMPLE_TRIANGLE;
   const vp: SvgViewport = { originX: 280, originY: 150, scale: 52 };
   const A = toSvg(m.A, vp), B = toSvg(m.B, vp), C = toSvg(m.C, vp), I = toSvg(m.I, vp), O = toSvg(m.O, vp);
-  const r = 1.5;
+  // نصف القطر الحقيقي لنصف الدائرة التي قطرها BC (لا قيمة ثابتة).
+  const r = dist(m.B, m.C) / 2;
   return (
     <svg viewBox="0 0 560 240" className="mx-auto block w-full max-w-[560px]" role="img" aria-label="المثلث ABC ونصف الدائرة التي قطرها BC ومركزها I والنقطة O">
       <path d={`M ${B.x} ${B.y} A ${r * 52} ${r * 52} 0 0 1 ${C.x} ${C.y}`} fill="none" stroke="#1d4ed8" strokeWidth={2.2} />
@@ -129,19 +135,20 @@ function ExampleTriangleSvg() {
       <DiagramMath tex="B" x={B.x + 6} y={B.y - 20} width={24} height={22} fontSize={14} color="#dc2626" />
       <DiagramMath tex="C" x={C.x - 24} y={C.y + 4} width={24} height={22} fontSize={14} color="#dc2626" />
       <DiagramMath tex="I" x={I.x - 10} y={I.y - 24} width={24} height={22} fontSize={14} color="#1e3a8a" />
-      <DiagramMath tex="O" x={O.x + 8} y={O.y + 4} width={24} height={22} fontSize={14} color="#1e3a8a" />
+      <DiagramMath tex="O" x={O.x + 8} y={O.y - 22} width={24} height={22} fontSize={14} color="#1e3a8a" />
     </svg>
   );
 }
 
 function ExampleTriangleSolutionSvg() {
   const m = EXAMPLE_TRIANGLE;
-  const vp: SvgViewport = { originX: 280, originY: 150, scale: 52 };
+  // الإطار يشمل الشكل ونظيره (y من -4.4 إلى 1.2).
+  const vp: SvgViewport = { originX: 280, originY: 140, scale: 52 };
   const Ap = toSvg(m.Ap, vp), Bp = toSvg(m.Bp, vp), Cp = toSvg(m.Cp, vp), Ip = toSvg(m.Ip, vp), O = toSvg(m.O, vp);
   const A = toSvg(m.A, vp), B = toSvg(m.B, vp), C = toSvg(m.C, vp), I = toSvg(m.I, vp);
-  const r = 1.5;
+  const r = dist(m.B, m.C) / 2;
   return (
-    <svg viewBox="0 0 560 260" className="mx-auto block w-full max-w-[560px]" role="img" aria-label="الحل: المثلث A B C ونصف الدائرة التي مركزها I وقطرها B C">
+    <svg viewBox="0 0 560 380" className="mx-auto block w-full max-w-[560px]" role="img" aria-label="الحل: المثلث A B C ونصف الدائرة التي مركزها I وقطرها B C">
       <path d={`M ${B.x} ${B.y} A ${r * 52} ${r * 52} 0 0 1 ${C.x} ${C.y}`} fill="none" stroke="#1d4ed8" strokeWidth={2} />
       <polygon points={svgPoints([A, B, C])} fill="#fef2f2" stroke="#dc2626" strokeWidth={2} strokeLinejoin="round" />
       <path d={`M ${Bp.x} ${Bp.y} A ${r * 52} ${r * 52} 0 0 1 ${Cp.x} ${Cp.y}`} fill="none" stroke="#1d4ed8" strokeWidth={2} />
@@ -158,7 +165,7 @@ function ExampleTriangleSolutionSvg() {
       <circle cx={Ip.x} cy={Ip.y} r={4} fill="#1e3a8a" />
       <circle cx={O.x} cy={O.y} r={5} fill="#1e3a8a" stroke="#fff" strokeWidth={1.5} />
       <DiagramMath tex="A'" x={Ap.x - 10} y={Ap.y + 6} width={28} height={22} fontSize={14} color="#1d4ed8" />
-      <DiagramMath tex="B'" x={Bp.x - 10} y={Bp.y + 6} width={28} height={22} fontSize={14} color="#1d4ed8" />
+      <DiagramMath tex="B'" x={Bp.x - 10} y={Bp.y - 22} width={28} height={22} fontSize={14} color="#1d4ed8" />
       <DiagramMath tex="C'" x={Cp.x + 6} y={Cp.y - 20} width={28} height={22} fontSize={14} color="#1d4ed8" />
       <DiagramMath tex="I'" x={Ip.x + 6} y={Ip.y - 20} width={28} height={22} fontSize={14} color="#1e3a8a" />
       <DiagramMath tex="O" x={O.x + 8} y={O.y - 20} width={24} height={22} fontSize={14} color="#1e3a8a" />
@@ -192,7 +199,8 @@ function ExamplePentagonSvg() {
 
 function ExamplePentagonSolutionSvg() {
   const m = EXAMPLE_PENTAGON;
-  const vp: SvgViewport = { originX: 210, originY: 150, scale: 52 };
+  // الإطار يشمل الشكل ونظيره بالنسبة إلى D (y من 0 إلى 4).
+  const vp: SvgViewport = { originX: 120, originY: 220, scale: 52 };
   const A = toSvg(m.A, vp), B = toSvg(m.B, vp), C = toSvg(m.C, vp), D = toSvg(m.D, vp), E = toSvg(m.E, vp);
   const Ap = toSvg(m.Ap, vp), Bp = toSvg(m.Bp, vp), Cp = toSvg(m.Cp, vp), Ep = toSvg(m.Ep, vp);
   return (
@@ -211,7 +219,7 @@ function ExamplePentagonSolutionSvg() {
       <Ticks a={D} b={Ep} count={2} color="#dc2626" />
       <circle cx={D.x} cy={D.y} r={5} fill="#dc2626" stroke="#fff" strokeWidth={1.5} />
       <DiagramMath tex="A'" x={Ap.x - 10} y={Ap.y + 6} width={28} height={22} fontSize={14} color="#dc2626" />
-      <DiagramMath tex="B'" x={Bp.x - 10} y={Bp.y - 22} width={28} height={22} fontSize={14} color="#dc2626" />
+      <DiagramMath tex="B'" x={Bp.x - 10} y={Bp.y + 6} width={28} height={22} fontSize={14} color="#dc2626" />
       <DiagramMath tex="C'" x={Cp.x - 10} y={Cp.y - 22} width={28} height={22} fontSize={14} color="#dc2626" />
       <DiagramMath tex="E'" x={Ep.x + 6} y={Ep.y + 4} width={28} height={22} fontSize={14} color="#dc2626" />
       <DiagramMath tex="D" x={D.x + 8} y={D.y - 20} width={24} height={22} fontSize={14} color="#dc2626" />
@@ -326,9 +334,10 @@ function TrainCircleSvg() {
 
 function TrainCirclePointsSvg() {
   const m = TRAIN_CIRCLE_POINTS;
-  const vp: SvgViewport = { originX: 280, originY: 130, scale: 52 };
+  // مقياس يبقي الدائرة كاملة داخل الإطار (r=2.5).
+  const vp: SvgViewport = { originX: 280, originY: 120, scale: 44 };
   const center = toSvg(m.center, vp), A = toSvg(m.A, vp), B = toSvg(m.B, vp), C = toSvg(m.C, vp), O = toSvg(m.O, vp);
-  const r = m.r * 52;
+  const r = m.r * 44;
   return (
     <svg viewBox="0 0 560 240" className="mx-auto block w-full max-w-[560px]" role="img" aria-label="دائرة مركزها O والنقاط A وB وC على محيطها، لإنشاء نظائرها">
       <circle cx={center.x} cy={center.y} r={r} fill="#eff6ff" stroke="#1d4ed8" strokeWidth={2.2} />

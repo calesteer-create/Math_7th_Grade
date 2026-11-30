@@ -42,11 +42,12 @@ function LaunchCirclesSvg() {
         </g>
       ))}
       {panels.map((p, i) => {
-        const vp: SvgViewport = { originX: p.x + 108, originY: 125, scale: 42 };
+        // توسيط اللوحة على منتصف C-C' ومقياس يبقي الدائرتين داخل اللوحة.
+        const vp: SvgViewport = { originX: p.x + 60.4, originY: 125, scale: 34 };
         const C = toSvg(m.C, vp);
         const O = toSvg(m.O, vp);
         const Cp = toSvg(p.Cp, vp);
-        const r = p.r * 42;
+        const r = p.r * 34;
         return (
           <g key={`c${i}`}>
             <circle cx={C.x} cy={C.y} r={r} fill="#eff6ff" stroke="#1d4ed8" strokeWidth={2.2} />
@@ -178,8 +179,8 @@ function TableCircleTrianglesSvg() {
         <circle cx={116} cy={170} r={57} fill="#eff6ff" stroke="#1e3a8a" strokeWidth={2.2} />
         <line x1={59} y1={170} x2={173} y2={170} stroke="#dc2626" strokeWidth={2} />
         <line x1={116} y1={113} x2={116} y2={227} stroke="#dc2626" strokeWidth={2} />
-        <line x1={76} y1={130} x2={156} y2={210} stroke="#dc2626" strokeWidth={2} />
-        <line x1={156} y1={130} x2={76} y2={210} stroke="#dc2626" strokeWidth={2} />
+        <line x1={75.7} y1={129.7} x2={156.3} y2={210.3} stroke="#dc2626" strokeWidth={2} />
+        <line x1={156.3} y1={129.7} x2={75.7} y2={210.3} stroke="#dc2626" strokeWidth={2} />
         <circle cx={116} cy={170} r={4} fill="#dc2626" />
         <DiagramMath tex="O" x={122} y={150} width={22} height={20} fontSize={13} color="#dc2626" />
       </g>
