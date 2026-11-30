@@ -373,7 +373,7 @@ test("studio boundary: PointImageStudio sliders keep A, O, A', line, circle, sha
     { sox: limits.sox.max, soy: limits.soy.max },
     { sox: 0, soy: 0 }
   ];
-  const TRI = [pt(0, 0), pt(2.6, 0), pt(0.6, 1.8)];
+  const TRI: {x: number, y: number}[] = [pt(0, 0), pt(2.6, 0), pt(0.6, 1.8)];
   const vpS = { originX: 60, originY: 48, scale: 24 };
   const fitsS = (svgX: number, svgY: number) => {
     const eps = 0.5;
@@ -383,8 +383,8 @@ test("studio boundary: PointImageStudio sliders keep A, O, A', line, circle, sha
     const SO = pt(sox, soy);
     const triImg = polygonImage(TRI, SO);
     const svgSO = { x: vpS.originX, y: vpS.originY };
-    const svgTri = TRI.map((p: {x: number, y: number}) => ({ x: vpS.originX + (p.x - sox) * vpScale, y: vpS.originY - (p.y - soy) * vpScale }));
-    const svgImg = triImg.map((p: {x: number, y: number}) => ({ x: vpS.originX + (p.x - sox) * vpScale, y: vpS.originY - (p.y - soy) * vpScale }));
+    const svgTri = TRI.map(p => ({ x: vpS.originX + (p.x - sox) * vpScale, y: vpS.originY - (p.y - soy) * vpScale }));
+    const svgImg = triImg.map(p => ({ x: vpS.originX + (p.x - sox) * vpScale, y: vpS.originY - (p.y - soy) * vpScale }));
     
     assert.ok(fitsS(svgSO.x, svgSO.y), `SO out of bounds`);
     svgTri.forEach((p: {x: number, y: number}, i: number) => assert.ok(fitsS(p.x, p.y), `Tri point ${i} out of bounds`));
