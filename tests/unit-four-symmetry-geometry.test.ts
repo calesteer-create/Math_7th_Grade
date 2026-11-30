@@ -27,9 +27,12 @@ import {
   centralInvariants,
 } from "../src/lib/central-symmetry";
 import {
-  EXAMPLE_TRIANGLE,
-  EXAMPLE_PENTAGON,
   LAUNCH_GRID,
+  EXAMPLE_TRIANGLE,
+
+  EXAMPLE_PENTAGON,
+
+
   TRAIN_CIRCLE,
   TRAIN_CIRCLE_POINTS,
   TRAIN_GRID,
@@ -285,9 +288,7 @@ test("studio boundary: CentralSymmetryStudio sliders keep A, O, A' and shape ins
       pImg.forEach((p, i) => assert.ok(fitsS(p.x, p.y), `Img point ${i} out of bounds`));
     }
   }
-});
-
-test("studio boundary: PointImageStudio sliders keep A, O, A', line, circle, shape inside viewport", () => {
+});test("studio boundary: PointImageStudio sliders keep A, O, A', line, circle, shape inside viewport", () => {
   const { pt, reflectPoint, lineImage, circleImage, polygonImage, segmentImage, rayImage } = require("../src/lib/geometry-core");
   
   const limits = {
