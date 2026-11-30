@@ -41,7 +41,7 @@ export default function CentralSymmetryStudio({ mode = "full" }: { mode?: "full"
   const inv = centralInvariants(shape, SO);
   const pairOk = isCentralPair(shape, inv.image, SO);
 
-  const vpR: SvgViewport = { originX: 150, originY: 200, scale: 52 };
+  const vpR: SvgViewport = { originX: 60, originY: 48, scale: 24 };
   const RO = pt(1.2, 0.8);
   const rotated = TRI.map(p => rotateAround(p, RO, angle));
   const half = TRI.map(p => rotatePoint(p, RO, 180));
