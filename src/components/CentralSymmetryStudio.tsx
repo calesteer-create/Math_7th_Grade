@@ -50,12 +50,12 @@ export default function CentralSymmetryStudio({ mode = "full" }: { mode?: "full"
   const pRot = rotated.map(p => toSvg(p, vpR));
 
   // مقياس ونطاقات منزلقات تبقي A وO وA' داخل الإطار في كل الحالات الحدية.
-  const vpP: SvgViewport = { originX: 150, originY: 200, scale: 48 };
+  const vpP: SvgViewport = { originX: 150, originY: 200, scale: 32 };
   const pO = toSvg(O, vpP);
   const pA = toSvg(A, vpP);
   const pAp = toSvg(Ap, vpP);
 
-  const vpS: SvgViewport = { originX: 130, originY: 210, scale: 48 };
+  const vpS: SvgViewport = { originX: 130, originY: 210, scale: 32 };
   const pSO = toSvg(SO, vpS);
   const pShape = shape.map(p => toSvg(p, vpS));
   const pImg = inv.image.map(p => toSvg(p, vpS));
@@ -115,10 +115,10 @@ export default function CentralSymmetryStudio({ mode = "full" }: { mode?: "full"
           </div>
           <div className="space-y-4">
             <div className="grid grid-cols-2 gap-3">
-              <label className="block text-xs font-extrabold text-slate-700">فاصلة A<input aria-label="فاصلة A" type="range" min={0} max={3.5} step={0.1} value={ax} onChange={e => setAx(Number(e.target.value))} className="mt-2 w-full accent-violet-600" dir="ltr" /></label>
-              <label className="block text-xs font-extrabold text-slate-700">ترتيب A<input aria-label="ترتيب A" type="range" min={0.5} max={2.5} step={0.1} value={ay} onChange={e => setAy(Number(e.target.value))} className="mt-2 w-full accent-violet-600" dir="ltr" /></label>
-              <label className="block text-xs font-extrabold text-slate-700">فاصلة O<input aria-label="فاصلة O" type="range" min={0.5} max={2.75} step={0.1} value={ox} onChange={e => setOx(Number(e.target.value))} className="mt-2 w-full accent-violet-600" dir="ltr" /></label>
-              <label className="block text-xs font-extrabold text-slate-700">ترتيب O<input aria-label="ترتيب O" type="range" min={0.9} max={2.1} step={0.1} value={oy} onChange={e => setOy(Number(e.target.value))} className="mt-2 w-full accent-violet-600" dir="ltr" /></label>
+              <label className="block text-xs font-extrabold text-slate-700">فاصلة A<input aria-label="فاصلة A" type="range" min={-1} max={4} step={0.1} value={ax} onChange={e => setAx(Number(e.target.value))} className="mt-2 w-full accent-violet-600" dir="ltr" /></label>
+              <label className="block text-xs font-extrabold text-slate-700">ترتيب A<input aria-label="ترتيب A" type="range" min={-1} max={3} step={0.1} value={ay} onChange={e => setAy(Number(e.target.value))} className="mt-2 w-full accent-violet-600" dir="ltr" /></label>
+              <label className="block text-xs font-extrabold text-slate-700">فاصلة O<input aria-label="فاصلة O" type="range" min={-1} max={4} step={0.1} value={ox} onChange={e => setOx(Number(e.target.value))} className="mt-2 w-full accent-violet-600" dir="ltr" /></label>
+              <label className="block text-xs font-extrabold text-slate-700">ترتيب O<input aria-label="ترتيب O" type="range" min={-1} max={3} step={0.1} value={oy} onChange={e => setOy(Number(e.target.value))} className="mt-2 w-full accent-violet-600" dir="ltr" /></label>
             </div>
             <div className="rounded-2xl border border-emerald-200 bg-emerald-50/70 p-4 text-xs leading-6 text-slate-800 space-y-1.5">
               <p className="font-extrabold text-emerald-800">القياسات الحية:</p>
@@ -146,8 +146,8 @@ export default function CentralSymmetryStudio({ mode = "full" }: { mode?: "full"
               ))}
             </div>
             <div className="grid grid-cols-2 gap-3">
-              <label className="block text-xs font-extrabold text-slate-700">فاصلة O<input aria-label="فاصلة مركز الشكل" type="range" min={0.5} max={2.5} step={0.1} value={sox} onChange={e => setSox(Number(e.target.value))} className="mt-2 w-full accent-violet-600" dir="ltr" /></label>
-              <label className="block text-xs font-extrabold text-slate-700">ترتيب O<input aria-label="ترتيب مركز الشكل" type="range" min={0.7} max={2} step={0.1} value={soy} onChange={e => setSoy(Number(e.target.value))} className="mt-2 w-full accent-violet-600" dir="ltr" /></label>
+              <label className="block text-xs font-extrabold text-slate-700">فاصلة O<input aria-label="فاصلة مركز الشكل" type="range" min={-1} max={3} step={0.1} value={sox} onChange={e => setSox(Number(e.target.value))} className="mt-2 w-full accent-violet-600" dir="ltr" /></label>
+              <label className="block text-xs font-extrabold text-slate-700">ترتيب O<input aria-label="ترتيب مركز الشكل" type="range" min={-1} max={3} step={0.1} value={soy} onChange={e => setSoy(Number(e.target.value))} className="mt-2 w-full accent-violet-600" dir="ltr" /></label>
             </div>
             <div className="rounded-2xl border border-emerald-200 bg-emerald-50/70 p-4 text-xs leading-6 text-slate-800 space-y-1.5">
               <p className="font-extrabold text-emerald-800">الخصائص المحفوظة:</p>

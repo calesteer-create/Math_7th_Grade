@@ -55,7 +55,7 @@ export default function PointImageStudio({ mode = "full" }: { mode?: "full" | "p
   const seg = segmentImage(TRI[0], TRI[1], SO);
   const ray = rayImage(TRI[0], TRI[1], SO);
 
-  const vp: SvgViewport = { originX: 140, originY: 210, scale: 48 };
+  const vp: SvgViewport = { originX: 140, originY: 210, scale: 32 };
   const pO = toSvg(O, vp), pA = toSvg(A, vp), pAp = toSvg(Ap, vp);
   const pLO = toSvg(LO, vp);
   const pLA = toSvg(lA, vp), pLB = toSvg(lB, vp), pLAp = toSvg(lineImg.ap, vp), pLBp = toSvg(lineImg.bp, vp);
@@ -96,9 +96,9 @@ export default function PointImageStudio({ mode = "full" }: { mode?: "full" | "p
           <div className="space-y-4">
             <div className="grid grid-cols-2 gap-3">
               <label className="block text-xs font-extrabold text-slate-700">فاصلة A<input aria-label="فاصلة A" type="range" min={0} max={3.5} step={0.1} value={ax} onChange={e => setAx(Number(e.target.value))} className="mt-2 w-full accent-violet-600" dir="ltr" /></label>
-              <label className="block text-xs font-extrabold text-slate-700">ترتيب A<input aria-label="ترتيب A" type="range" min={0.5} max={2.5} step={0.1} value={ay} onChange={e => setAy(Number(e.target.value))} className="mt-2 w-full accent-violet-600" dir="ltr" /></label>
-              <label className="block text-xs font-extrabold text-slate-700">فاصلة O<input aria-label="فاصلة O" type="range" min={0.5} max={2.75} step={0.1} value={ox} onChange={e => setOx(Number(e.target.value))} className="mt-2 w-full accent-violet-600" dir="ltr" /></label>
-              <label className="block text-xs font-extrabold text-slate-700">ترتيب O<input aria-label="ترتيب O" type="range" min={1.0} max={2.1} step={0.1} value={oy} onChange={e => setOy(Number(e.target.value))} className="mt-2 w-full accent-violet-600" dir="ltr" /></label>
+              <label className="block text-xs font-extrabold text-slate-700">ترتيب A<input aria-label="ترتيب A" type="range" min={-1} max={3} step={0.1} value={ay} onChange={e => setAy(Number(e.target.value))} className="mt-2 w-full accent-violet-600" dir="ltr" /></label>
+              <label className="block text-xs font-extrabold text-slate-700">فاصلة O<input aria-label="فاصلة O" type="range" min={-1} max={4} step={0.1} value={ox} onChange={e => setOx(Number(e.target.value))} className="mt-2 w-full accent-violet-600" dir="ltr" /></label>
+              <label className="block text-xs font-extrabold text-slate-700">ترتيب O<input aria-label="ترتيب O" type="range" min={-1} max={3} step={0.1} value={oy} onChange={e => setOy(Number(e.target.value))} className="mt-2 w-full accent-violet-600" dir="ltr" /></label>
             </div>
             <div className="rounded-2xl border border-emerald-200 bg-emerald-50/70 p-4 text-xs leading-6 text-slate-800 space-y-1.5">
               <p className="font-extrabold text-emerald-800">القاعدة:</p>
@@ -128,7 +128,7 @@ export default function PointImageStudio({ mode = "full" }: { mode?: "full" | "p
             </label>
             <div className="grid grid-cols-2 gap-3">
               <label className="block text-xs font-extrabold text-slate-700">فاصلة O<input aria-label="فاصلة O للمستقيم" type="range" min={0.5} max={3} step={0.1} value={lox} onChange={e => setLox(Number(e.target.value))} className="mt-2 w-full accent-violet-600" dir="ltr" /></label>
-              <label className="block text-xs font-extrabold text-slate-700">ترتيب O<input aria-label="ترتيب O للمستقيم" type="range" min={1.2} max={2.3} step={0.1} value={loy} onChange={e => setLoy(Number(e.target.value))} className="mt-2 w-full accent-violet-600" dir="ltr" /></label>
+              <label className="block text-xs font-extrabold text-slate-700">ترتيب O<input aria-label="ترتيب O للمستقيم" type="range" min={-1} max={3} step={0.1} value={loy} onChange={e => setLoy(Number(e.target.value))} className="mt-2 w-full accent-violet-600" dir="ltr" /></label>
             </div>
             <div className="rounded-2xl border border-emerald-200 bg-emerald-50/70 p-4 text-xs leading-6 text-slate-800 space-y-1.5">
               <p className="font-extrabold text-emerald-800">القاعدة:</p>
@@ -158,8 +158,8 @@ export default function PointImageStudio({ mode = "full" }: { mode?: "full" | "p
               <input aria-label="نصف القطر" type="range" min={0.6} max={1.8} step={0.1} value={rad} onChange={e => setRad(Number(e.target.value))} className="mt-2 w-full accent-violet-600" dir="ltr" />
             </label>
             <div className="grid grid-cols-2 gap-3">
-              <label className="block text-xs font-extrabold text-slate-700">فاصلة O<input aria-label="فاصلة O للدائرة" type="range" min={0.8} max={2.5} step={0.1} value={iox} onChange={e => setIox(Number(e.target.value))} className="mt-2 w-full accent-violet-600" dir="ltr" /></label>
-              <label className="block text-xs font-extrabold text-slate-700">ترتيب O<input aria-label="ترتيب O للدائرة" type="range" min={1.2} max={1.8} step={0.1} value={ioy} onChange={e => setIoy(Number(e.target.value))} className="mt-2 w-full accent-violet-600" dir="ltr" /></label>
+              <label className="block text-xs font-extrabold text-slate-700">فاصلة O<input aria-label="فاصلة O للدائرة" type="range" min={-1} max={4} step={0.1} value={iox} onChange={e => setIox(Number(e.target.value))} className="mt-2 w-full accent-violet-600" dir="ltr" /></label>
+              <label className="block text-xs font-extrabold text-slate-700">ترتيب O<input aria-label="ترتيب O للدائرة" type="range" min={-1} max={3} step={0.1} value={ioy} onChange={e => setIoy(Number(e.target.value))} className="mt-2 w-full accent-violet-600" dir="ltr" /></label>
             </div>
             <div className="rounded-2xl border border-emerald-200 bg-emerald-50/70 p-4 text-xs leading-6 text-slate-800 space-y-1.5">
               <p className="font-extrabold text-emerald-800">القاعدة:</p>
@@ -181,7 +181,7 @@ export default function PointImageStudio({ mode = "full" }: { mode?: "full" | "p
           </div>
           <div className="space-y-4">
             <div className="grid grid-cols-2 gap-3">
-              <label className="block text-xs font-extrabold text-slate-700">فاصلة O<input aria-label="فاصلة O للمثلث" type="range" min={0.5} max={2.5} step={0.1} value={sox} onChange={e => setSox(Number(e.target.value))} className="mt-2 w-full accent-violet-600" dir="ltr" /></label>
+              <label className="block text-xs font-extrabold text-slate-700">فاصلة O<input aria-label="فاصلة O للمثلث" type="range" min={-1} max={3} step={0.1} value={sox} onChange={e => setSox(Number(e.target.value))} className="mt-2 w-full accent-violet-600" dir="ltr" /></label>
               <label className="block text-xs font-extrabold text-slate-700">ترتيب O<input aria-label="ترتيب O للمثلث" type="range" min={0.7} max={2} step={0.1} value={soy} onChange={e => setSoy(Number(e.target.value))} className="mt-2 w-full accent-violet-600" dir="ltr" /></label>
             </div>
             <div className="rounded-2xl border border-emerald-200 bg-emerald-50/70 p-4 text-xs leading-6 text-slate-800 space-y-1.5">
