@@ -55,7 +55,7 @@ export default function PointImageStudio({ mode = "full" }: { mode?: "full" | "p
   const seg = segmentImage(TRI[0], TRI[1], SO);
   const ray = rayImage(TRI[0], TRI[1], SO);
 
-  const vp: SvgViewport = { originX: 60, originY: 48, scale: 24 };
+  const vp: SvgViewport = { originX: 180, originY: 120, scale: 12 };
   const pO = toSvg(O, vp), pA = toSvg(A, vp), pAp = toSvg(Ap, vp);
   const pLO = toSvg(LO, vp);
   const pLA = toSvg(lA, vp), pLB = toSvg(lB, vp), pLAp = toSvg(lineImg.ap, vp), pLBp = toSvg(lineImg.bp, vp);
@@ -143,8 +143,8 @@ export default function PointImageStudio({ mode = "full" }: { mode?: "full" | "p
         <div className="mt-5 grid gap-5 lg:grid-cols-[1.25fr_1fr]">
           <div className="rounded-2xl border border-slate-200 bg-[#fbfcff] p-4">
             <svg viewBox="0 0 420 240" className="mx-auto block w-full max-w-[420px]" role="img" aria-label="نظير دائرة بالنسبة إلى O">
-              <circle cx={pI.x} cy={pI.y} r={rad * 48} fill="#eff6ff" stroke="#1d4ed8" strokeWidth={2.4} />
-              <circle cx={pCp.x} cy={pCp.y} r={rad * 48} fill="#fef2f2" stroke="#dc2626" strokeWidth={2.4} />
+              <circle cx={pI.x} cy={pI.y} r={rad * vp.scale * 2} fill="#eff6ff" stroke="#1d4ed8" strokeWidth={2.4} />
+              <circle cx={pCp.x} cy={pCp.y} r={rad * vp.scale * 2} fill="#fef2f2" stroke="#dc2626" strokeWidth={2.4} />
               <circle cx={pI.x} cy={pI.y} r={4} fill="#1e3a8a" />
               <circle cx={pCp.x} cy={pCp.y} r={4} fill="#dc2626" />
               <circle cx={pIO.x} cy={pIO.y} r={5} fill="#0f766e" stroke="#fff" strokeWidth={1.5} />
