@@ -166,6 +166,10 @@ test("مسار حقيقي: اختبار مُسلَّم من الواجهة يُ�
   // الخريطة تُبنى من نفس المحاولة: الأدلة والحالات تطابق قواعد القياس.
   await page.goto(BASE + "/student/");
   await expect(page.locator("[data-skill]")).toHaveCount(70);
+  // The 70 server-rendered cards exist before localStorage is restored on the client.
+  // Wait for evidence from this attempt rather than sampling the initial empty render.
+  const counting = items.filter(item => item.skill === "counting");
+  await expect(skill(page, "counting")).toHaveAttribute("data-evidence", `${counting.filter(item => item.correct).length}/${counting.length}`);
   const shown = await page.locator("[data-skill]").evaluateAll(nodes => nodes.map(node => ({
     key: node.getAttribute("data-skill"), status: node.getAttribute("data-status"), evidence: node.getAttribute("data-evidence"),
   })));

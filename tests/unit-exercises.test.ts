@@ -19,9 +19,9 @@ test("Legacy unit exercise files validate strictly and retain their registration
   assert.equal(hasUnitExercises(1), true);
   assert.equal(hasUnitExercises(2), true);
   assert.equal(hasUnitExercises(3), true);
-  assert.equal(hasUnitExercises(4), false);
-  assert.equal(unitExercisesRef(4), null);
-  assert.equal(Object.keys(UNIT_EXERCISES_INDEX).length, 3);
+  assert.equal(hasUnitExercises(4), true);
+  assert.ok(unitExercisesRef(4) !== null);
+  assert.equal(Object.keys(UNIT_EXERCISES_INDEX).length, 4);
 });
 
 test("Every textbook exercise number 1–21 from pages 23–26 is covered", () => {
@@ -117,12 +117,12 @@ test("Unit exercises are independent from lesson progress: no storage keys, no p
 
 test("Only units with a declared data file may publish an exercises section", () => {
   const files = readdirSync("src/content/unit-exercises").filter(name => name.endsWith(".json")).sort();
-  assert.deepEqual(files, ["unit-1.json", "unit-2.json", "unit-3.json"]);
+  assert.deepEqual(files, ["unit-1.json", "unit-2.json", "unit-3.json", "unit-4.json"]);
   const index = readFileSync("src/content/unit-exercise-index.ts", "utf8");
   assert.match(index, /1:\s*unitOneExercises/);
   assert.match(index, /2:\s*unitTwoExercises/);
   assert.match(index, /3:\s*unitThreeExercises/);
-  assert.ok(!/4:\s*/.test(index));
+  assert.match(index, /4:\s*unitFourExercises/);
 });
 
 test("Unit 2: Every textbook exercise number 1–12 from pages 38–40 is covered", () => {
