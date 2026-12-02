@@ -2,6 +2,7 @@
 // أو خريطة المهارات أو تقدّم الدروس. لا تُكتب أي حالة في localStorage من هذا الملف.
 import { normalizeDigits, parseExactNumber } from "@/lib/numbers";
 import { validateUnitThree } from "./unit-three-exercises";
+import { validateUnitFour } from "./unit-four-exercises";
 import { assertMathText, assertValidTeX } from "@/lib/math-text";
 
 export type UnitFieldType = "integer" | "signed-integer" | "choice" | "range" | "text" | "proof" | "construction";
@@ -66,6 +67,7 @@ function requiredKeys(object: Record<string, unknown>, required: string[], sourc
 /** فحص صارم لملف تمرينات الوحدة قبل العرض أو التصدير. */
 export function validateUnitExercises(raw: unknown, source = "unit-1.json"): UnitExercisesFile {
   if (raw && typeof raw === "object" && "unitId" in raw && raw.unitId === 3) return validateUnitThree(raw);
+  if (raw && typeof raw === "object" && "unitId" in raw && raw.unitId === 4) return validateUnitFour(raw);
   const file = record(raw, source, "الملف");
   onlyKeys(file, ["unitId", "revision", "title", "intro", "groups", "exercises"], source, "الملف");
   requiredKeys(file, ["unitId", "revision", "title", "intro", "groups", "exercises"], source, "الملف");

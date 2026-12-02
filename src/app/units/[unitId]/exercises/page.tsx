@@ -5,6 +5,7 @@ import { UNIT_EXERCISES_INDEX, hasUnitExercises } from "@/content/unit-exercise-
 import { validateUnitExercises } from "@/lib/unit-exercises";
 import UnitExercises from "@/components/UnitExercises";
 import UnitThreeExercises from "@/components/unit-exercises/UnitThreeExercises";
+import UnitFourExercises from "@/components/unit-exercises/UnitFourExercises";
 import { ArrowRight, BookOpenCheck } from "lucide-react";
 
 // تُصدَّر صفحة تمرينات الوحدة فقط إذا كانت الوحدة تملك ملف تمرينات معتمدًا.
@@ -29,7 +30,7 @@ export default async function UnitExercisesPage({ params }: { params: Promise<{ 
       <span className="text-ink">{data.title}</span>
     </nav>
 
-    {id === 3 ? <UnitThreeExercises data={data} /> : <UnitExercises data={data} />}
+    {id === 3 ? <UnitThreeExercises data={data} /> : id === 4 ? <UnitFourExercises data={data} /> : <UnitExercises data={data} />}
 
     <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 pt-6">
       <Link href={`/units/${unit.id}`} className="btn btn-ghost text-xs"><ArrowRight size={15} /> العودة إلى الوحدة</Link>
