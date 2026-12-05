@@ -18,7 +18,7 @@ const exists = async path => { try { await stat(resolve(root, path)); return tru
 const unitQuizIds = [];
 const expected = [
   "index.html", "quizzes/index.html", "units/index.html", "teacher/index.html",
-  ...publishedIds.flatMap(id => [`lessons/${id}/index.html`, `quizzes/lesson/${id}/index.html`]),
+  ...publishedIds.flatMap(id => [`lessons/${id}/index.html`, `quizzes/lesson/${id}/index.html`, `teacher/${id}/index.html`]),
   ...unitIds.flatMap(id => [`units/${id}/index.html`]),
   ...unitExerciseIds.map(id => `units/${id}/exercises/index.html`),
   ...unitQuizIds.map(id => `quizzes/unit/${id}/index.html`),
@@ -36,7 +36,7 @@ const quizzesIndex = await readFile(resolve(root, "quizzes/index.html"), "utf8")
 if (/quizzes\/unit\//.test(quizzesIndex)) throw new Error("Quizzes index links to an unavailable unit quiz");
 // الدرس غير المكتمل لا يُنشر ولا يُفهرس: لا صفحة درس ولا صفحة اختبار له في التصدير.
 for (const id of unpublishedIds) {
-  for (const path of [`lessons/${id}/index.html`, `quizzes/lesson/${id}/index.html`]) {
+  for (const path of [`lessons/${id}/index.html`, `quizzes/lesson/${id}/index.html`, `teacher/${id}/index.html`]) {
     if (await exists(path)) throw new Error(`Unpublished lesson page exported: ${path}`);
   }
 }
