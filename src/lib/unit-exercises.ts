@@ -37,7 +37,7 @@ export type UnitExercisesFile = {
 
 function shortExercisePrompt(prompt: string): string {
   const text = prompt.replace(/\\\(([\s\S]*?)\\\)/g, "$1").replace(/\s+/g, " ").trim();
-  return text.length > 52 ? `${text.slice(0, 51).trimEnd()}…` : text;
+  return text.length > 34 ? `${text.slice(0, 33).trimEnd()}…` : text;
 }
 
 /** عنوان قصير لكل تبويب تمرين: المهارة عندما تكون مميزة، وإلا مقتطف من نص التمرين. */

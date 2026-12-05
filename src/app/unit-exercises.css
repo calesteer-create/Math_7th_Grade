@@ -1,6 +1,6 @@
 /* تبويبات تمرينات الوحدة: تبويب لكل تمرين، وتمرين واحد يظهر كل مرة. */
 .unit-exercise-tabs { min-width: 0; }
-.unit-exercise-tabbar { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; margin: 0 0 18px; }
+.unit-exercise-tabbar { display: grid; grid-template-columns: repeat(auto-fill, minmax(116px, 1fr)); gap: 8px; margin: 0 0 18px; }
 .unit-exercise-tab { display: flex; align-items: center; gap: 8px; min-width: 0; padding: 9px 10px; border: 1px solid #e8e1f0; border-radius: 12px; background: #fff; color: #6f6680; transition: all .18s; text-align: start; }
 .unit-exercise-tab:hover:not(.is-active) { border-color: #cdb6f0; color: #5b3f96; }
 .unit-exercise-tab.is-active { background: #7c4fd8; border-color: #7c4fd8; color: #fff; box-shadow: 0 6px 14px -10px #7c4fd8aa; }
@@ -12,7 +12,7 @@
 .unit-exercise-panels { min-width: 0; }
 .unit-exercise-tabnav { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
 @media (max-width: 700px) {
-  .unit-exercise-tabbar { grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 6px; }
+  .unit-exercise-tabbar { grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 6px; }
   .unit-exercise-tab { padding: 8px; }
   .unit-exercise-tab-label { font-size: 9px; }
 }
