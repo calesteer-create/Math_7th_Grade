@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import "../../../unit-exercises.css";
 import { units } from "@/lib/curriculum";
 import { UNIT_EXERCISES_INDEX, hasUnitExercises } from "@/content/unit-exercise-index";
 import { validateUnitExercises } from "@/lib/unit-exercises";

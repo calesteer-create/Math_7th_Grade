@@ -4,7 +4,7 @@ import { test } from "node:test";
 import unitOne from "../src/content/unit-exercises/unit-1.json";
 import unitTwo from "../src/content/unit-exercises/unit-2.json";
 import { UNIT_EXERCISES_INDEX, hasUnitExercises, unitExercisesRef } from "../src/content/unit-exercise-index";
-import { UNIT_EXERCISE_NOTICE, gradeUnitExercise, validateUnitExercises, type UnitExercise } from "../src/lib/unit-exercises";
+import { UNIT_EXERCISE_NOTICE, gradeUnitExercise, unitExerciseTabLabels, validateUnitExercises, type UnitExercise } from "../src/lib/unit-exercises";
 
 const data = validateUnitExercises(unitOne, "unit-exercises/unit-1.json");
 const data2 = validateUnitExercises(unitTwo, "unit-exercises/unit-2.json");
@@ -64,6 +64,22 @@ const answerFor = (exercise: UnitExercise) => {
   return response;
 };
 
+test("Tab labels use the skill when distinctive and a short prompt otherwise", () => {
+  const labels = unitExerciseTabLabels(data.exercises);
+  assert.equal(labels.length, data.exercises.length);
+  const counts = new Map<string, number>();
+  for (const exercise of data.exercises) counts.set(exercise.skill, (counts.get(exercise.skill) ?? 0) + 1);
+  for (const [index, exercise] of data.exercises.entries()) {
+    if (counts.get(exercise.skill)! > 1) {
+      assert.notEqual(labels[index], exercise.skill, exercise.key);
+      assert.ok(labels[index].length <= 53, exercise.key);
+      assert.ok(!labels[index].includes("\\("), exercise.key);
+    } else {
+      assert.equal(labels[index], exercise.skill, exercise.key);
+    }
+  }
+});
+
 test("Every documented answer is graded correct, and a wrong value is caught", () => {
   for (const exercise of data.exercises) {
     const feedback = gradeUnitExercise(exercise, answerFor(exercise));
@@ -98,6 +114,9 @@ test("Numeric answers are exact: no equality through floating point, no partial 
 test("Unit exercises are independent from lesson progress: no storage keys, no points, no mastery", () => {
   const files = [
     "src/components/UnitExercises.tsx",
+    "src/components/unit-exercises/UnitExerciseTabs.tsx",
+    "src/components/unit-exercises/UnitThreeExercises.tsx",
+    "src/components/unit-exercises/UnitFourExercises.tsx",
     "src/components/unit-exercises/UnitExerciseFigure.tsx",
     "src/lib/unit-exercises.ts",
     "src/app/units/[unitId]/exercises/page.tsx",

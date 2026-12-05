@@ -6,7 +6,12 @@ async function noOverflow(page: Page) {
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBeTruthy();
 }
 
-test("Unit 2 exercises are reachable from /units/2/ and render all 14 cards and 3 figures cleanly", async ({ page }) => {
+async function openTab(page: Page, key: string) {
+  await page.locator(`[data-unit-exercise-tab="${key}"]`).click();
+  await expect(page.locator(`[data-unit-exercise-panel="${key}"]`)).toBeVisible();
+}
+
+test("Unit 2 exercises are reachable from /units/2/ and render all 14 cards in tabs", async ({ page }) => {
   const errors: string[] = [];
   const consoleErrors: string[] = [];
   page.on("pageerror", error => errors.push(error.message));
@@ -19,11 +24,15 @@ test("Unit 2 exercises are reachable from /units/2/ and render all 14 cards and 
   await link.click();
   await expect(page).toHaveURL(/\/units\/2\/exercises\//);
   await expect(page.locator("[data-unit-exercise]")).toHaveCount(14);
+  await expect(page.locator("[data-unit-exercise-tab]")).toHaveCount(14);
   await expect(page.locator("[data-unit-progress]")).toHaveText("0 / 14");
 
-  // Verify the three Unit 2 visual figures render cleanly
+  // Verify the three Unit 2 visual figures render cleanly inside their own tabs
+  await openTab(page, "u2-06");
   await expect(page.locator('[data-unit-figure="u2-rect-perimeter"]')).toBeVisible();
+  await openTab(page, "u2-09");
   await expect(page.locator('[data-unit-figure="u2-cycle-diagram"]')).toBeVisible();
+  await openTab(page, "u2-12");
   await expect(page.locator('[data-unit-figure="u2-cuboid-tank"]')).toBeVisible();
   await noOverflow(page);
 
@@ -34,19 +43,19 @@ test("Unit 2 exercises are reachable from /units/2/ and render all 14 cards and 
   expect(consoleErrors).toEqual([]);
 });
 
-test("Unit 2 skill filters narrow cards accurately and return to all 14", async ({ page }) => {
+test("Unit 2 tabs show one exercise at a time and return to the first", async ({ page }) => {
   await page.setViewportSize({ width: 1366, height: 768 });
   await page.goto(BASE + "/units/2/exercises/");
   await expect(page.locator("[data-unit-exercise]")).toHaveCount(14);
 
-  await page.getByRole("button", { name: /التحقّق وحلّ المعادلات وتطبيقاتها/ }).click();
-  await expect(page.locator("[data-unit-exercise]")).toHaveCount(4);
+  await openTab(page, "u2-09");
   await expect(page.locator('[data-unit-exercise="u2-09"]')).toBeVisible();
-  await expect(page.locator('[data-unit-exercise="u2-12"]')).toBeVisible();
-  await expect(page.locator('[data-unit-exercise="u2-01a"]')).toHaveCount(0);
+  await expect(page.locator('[data-unit-exercise="u2-12"]')).toBeHidden();
+  await expect(page.locator('[data-unit-exercise="u2-01a"]')).toBeHidden();
 
-  await page.getByRole("button", { name: /كل التمرينات/ }).click();
-  await expect(page.locator("[data-unit-exercise]")).toHaveCount(14);
+  await openTab(page, "u2-01a");
+  await expect(page.locator('[data-unit-exercise="u2-01a"]')).toBeVisible();
+  await expect(page.locator('[data-unit-exercise="u2-09"]')).toBeHidden();
 });
 
 test("Unit 2 exercise grades wrong and right attempts, shows progressive hints and reference solution, and never writes localStorage", async ({ page }) => {
@@ -57,8 +66,8 @@ test("Unit 2 exercise grades wrong and right attempts, shows progressive hints a
   await page.goto(BASE + "/units/2/exercises/");
   const beforeStorage = await page.evaluate(() => Object.keys(localStorage).sort());
 
+  await openTab(page, "u2-11");
   const card = page.locator('[data-unit-exercise="u2-11"]');
-  await card.scrollIntoViewIfNeeded();
   const inputs = card.getByRole("textbox");
   await expect(inputs).toHaveCount(4);
 

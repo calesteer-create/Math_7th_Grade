@@ -2,7 +2,7 @@
   "src/app/globals.css": "3be8eae25f1b7a62e8487784b658bf871ce8bec31f86ab0b14c58d34fa0b2dfb",
   "src/app/learning-activities.css": "1c74dfa4c6514b875ff84b7aadd45b6cefc339da241ce1eb6ba64e3e6abd5c06",
   "src/components/StudentNotebook.tsx": "7cf00c14fc2789f9c3bd7ba0e73c864ec867c3b0e064943c1a22c8998d5f498a",
-  "src/components/UnitExercises.tsx": "7a9fe63d001f9a0748fb06e712dae56cef790826544bedc458554a7f2423b9ea",
+  "src/components/UnitExercises.tsx": "789703a88f632f3c6fce27fccec0503155bd9770f43efd9c246ddfa76e54fe0d",
   "src/components/unit-exercises/UnitExerciseFigure.tsx": "b2b7ba9d0826ef43cef19c291543186a421557fab4976e737358898b63d9a2d4",
   "src/content/assessments/algebraic-expressions.json": "e2bf03f4a1d66c4d47443da890c52cf30ddbf84e9e7cbffef17a9b9d6b12bdea",
   "src/content/assessments/coordinate-plane.json": "a1b6904d72cca6087510b7b3a9f7205a350107926316b2f76244b70a30c9f687",
