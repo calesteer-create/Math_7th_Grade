@@ -10,9 +10,19 @@
 | `src/content/unit-exercises/unit-<id>.json` | بيانات التمرينات والتصنيف والتلميحات والحلول |
 | `src/content/unit-exercise-index.ts` | فهرس الوحدات التي لها قسم تمرينات |
 | `src/lib/unit-exercises.ts` | الأنواع، والفحص الصارم، والتصحيح |
-| `src/components/UnitExercises.tsx` | واجهة التمرين والتلميحات والتصحيح والحل |
+| `src/components/UnitExercises.tsx` | واجهة التمرين والتلميحات والتصحيح والحل (الوحدتان 1 و2) |
+| `src/components/unit-exercises/UnitThreeExercises.tsx` | واجهة تمرينات الوحدة الثالثة (برهان وإنشاء) |
+| `src/components/unit-exercises/UnitFourExercises.tsx` | واجهة تمرينات الوحدة الرابعة (تناظر) |
+| `src/components/unit-exercises/UnitExerciseTabs.tsx` | غلاف تبويبات تمرينات الوحدة: تبويب لكل تمرين |
 | `src/components/unit-exercises/UnitExerciseFigure.tsx` | أشكال التمرينات (مستقيم أعداد وشبكة) |
+| `src/app/unit-exercises.css` | أنماط تبويبات تمرينات الوحدة |
 | `src/app/units/[unitId]/exercises/page.tsx` | الصفحة المصدّرة لكل وحدة لها ملف تمرينات |
+
+تُعرض التمرينات في الوحدات الأربع كلها بنمط واحد: **تبويب لكل تمرين**، يظهر تمرين واحد في كل مرة
+(مثل ورشة الكتاب داخل الدرس)، مع تنقّل بالأسهم وبانة المفاتيح (ArrowLeft/ArrowRight/Home/End)
+وعدّاد «تمرين X من N». تبقى التمرينات كلها مركّبة في الصفحة ويُخفى غير النشط منها بخاصية `hidden`،
+حتى لا تضيع إجابات الطالب عند التنقل بين التبويبات. عنوان التبويب هو المهارة عند تميزها،
+وإلا مقتطف قصير من نص التمرين.
 
 الشكل الأعلى للملف:
 

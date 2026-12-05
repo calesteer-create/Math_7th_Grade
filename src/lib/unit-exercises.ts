@@ -35,6 +35,18 @@ export type UnitExercisesFile = {
   exercises: UnitExercise[];
 };
 
+function shortExercisePrompt(prompt: string): string {
+  const text = prompt.replace(/\\\(([\s\S]*?)\\\)/g, "$1").replace(/\s+/g, " ").trim();
+  return text.length > 34 ? `${text.slice(0, 33).trimEnd()}…` : text;
+}
+
+/** عنوان قصير لكل تبويب تمرين: المهارة عندما تكون مميزة، وإلا مقتطف من نص التمرين. */
+export function unitExerciseTabLabels(exercises: UnitExercise[]): string[] {
+  const counts = new Map<string, number>();
+  for (const exercise of exercises) counts.set(exercise.skill, (counts.get(exercise.skill) ?? 0) + 1);
+  return exercises.map(exercise => counts.get(exercise.skill)! > 1 ? shortExercisePrompt(exercise.prompt) : exercise.skill);
+}
+
 const hasText = (value: unknown): value is string => typeof value === "string" && value.trim().length > 0;
 const SLUG = /^[a-z][a-z0-9-]{1,63}$/;
 
