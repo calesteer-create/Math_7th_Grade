@@ -165,15 +165,15 @@ export default function RatioBookFigure({ figure }: { figure: RatioFigureKind })
         </div>
       </Frame>;
     case "pctGridsABC": {
-      const ten = (fillCol: number) => Array.from({ length: 10 }, () => Array.from({ length: 10 }, (_, x) => x < fillCol));
-      const a = ten(1);
-      const b = ten(4);
-      const c = Array.from({ length: 5 }, (_, y) => Array.from({ length: 5 }, (_, x) => x === 0 || y === 4));
-      return <Frame kind={figure} detail="الشبكة a عمود واحد أصفر من 100، والشبكة b أربعة أعمدة، والشبكة c شكل على شبكة 5×5.">
+      const grid10 = (isOn: (x: number, y: number) => boolean) => Array.from({ length: 10 }, (_, y) => Array.from({ length: 10 }, (_, x) => isOn(x, y)));
+      const a = grid10((x) => x === 0);
+      const b = grid10((x, y) => y <= 2 || (y === 3 && x === 9));
+      const c = grid10((x, y) => y <= 2 || (y === 3 && x <= 8));
+      return <Frame kind={figure} detail="شبكات 10×10: a فيها 10 مربعات صفراء، b فيها 31، c فيها 39.">
         <div className="flex flex-wrap justify-center gap-6">
-          <div><p className="mb-1 text-center text-xs font-bold">a</p><Grid cols={10} rows={10} filled={a} color="#eab308" label="شبكة a" /></div>
-          <div><p className="mb-1 text-center text-xs font-bold">b</p><Grid cols={10} rows={10} filled={b} color="#eab308" label="شبكة b" /></div>
-          <div><p className="mb-1 text-center text-xs font-bold">c</p><Grid cols={5} rows={5} filled={c} color="#eab308" label="شبكة c" /></div>
+          <div><p className="mb-1 text-center text-xs font-bold">a</p><Grid cols={10} rows={10} filled={a} color="#eab308" label="شبكة a عشر مربعات صفراء" /></div>
+          <div><p className="mb-1 text-center text-xs font-bold">b</p><Grid cols={10} rows={10} filled={b} color="#eab308" label="شبكة b واحد وثلاثون مربعًا أصفر" /></div>
+          <div><p className="mb-1 text-center text-xs font-bold">c</p><Grid cols={10} rows={10} filled={c} color="#eab308" label="شبكة c تسعة وثلاثون مربعًا أصفر" /></div>
         </div>
       </Frame>;
     }
@@ -198,14 +198,15 @@ export default function RatioBookFigure({ figure }: { figure: RatioFigureKind })
       </Frame>;
     }
     case "pctTrainWhite": {
-      const a = [[true, false, false, false, false, false, true, true]];
-      const b = Array.from({ length: 6 }, () => [true, true, false, false, false, false, true, true]);
-      const c = Array.from({ length: 10 }, (_, y) => Array.from({ length: 5 }, (_, x) => !((y >= 1 && y <= 3 && x >= 1 && x <= 3) || (y >= 6 && y <= 8 && x >= 1 && x <= 3))));
-      return <Frame kind={figure} detail="اكتب النسبة المئوية التي تمثل عدد المربعات البيضاء في كل شكل.">
+      const a = Array.from({ length: 2 }, () => Array.from({ length: 10 }, (_, x) => x >= 2 && x <= 7));
+      const b = Array.from({ length: 6 }, () => Array.from({ length: 10 }, (_, x) => x >= 2 && x <= 7));
+      const c = Array.from({ length: 10 }, (_, y) => Array.from({ length: 5 }, (_, x) =>
+        x >= 1 && x <= 3 && ((y >= 1 && y <= 3) || (y >= 6 && y <= 8))));
+      return <Frame kind={figure} detail="a: 8 بيضاء من 20. b: 24 بيضاء من 60. c: 32 بيضاء من 50.">
         <div className="flex flex-wrap justify-center gap-6">
-          <div><p className="text-center text-xs font-bold">a</p><Grid cols={8} rows={1} filled={a} color="#22c55e" label="a" /></div>
-          <div><p className="text-center text-xs font-bold">b</p><Grid cols={8} rows={6} filled={b} color="#ec4899" label="b" /></div>
-          <div><p className="text-center text-xs font-bold">c</p><Grid cols={5} rows={10} filled={c} color="#3b82f6" label="c" /></div>
+          <div><p className="text-center text-xs font-bold">a</p><Grid cols={10} rows={2} filled={a} color="#22c55e" label="الشكل a عشرون مربعًا" /></div>
+          <div><p className="text-center text-xs font-bold">b</p><Grid cols={10} rows={6} filled={b} color="#ec4899" label="الشكل b ستون مربعًا" /></div>
+          <div><p className="text-center text-xs font-bold">c</p><Grid cols={5} rows={10} filled={c} color="#3b82f6" label="الشكل c خمسون مربعًا" /></div>
         </div>
       </Frame>;
     }
