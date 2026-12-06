@@ -3,6 +3,11 @@ import quadrilateral12 from "@/content/assessments/parallelogram-tests.json";
 import centralSymmetryAssessment from "@/content/assessments/central-symmetry.json";
 import pointImageAssessment from "@/content/assessments/point-image.json";
 import centerAxisAssessment from "@/content/assessments/center-axis.json";
+import proportionAssessment from "@/content/assessments/proportion.json";
+import percentAssessment from "@/content/assessments/percent.json";
+import measurementUnitsAssessment from "@/content/assessments/measurement-units.json";
+import mapScaleAssessment from "@/content/assessments/map-scale.json";
+import rateMotionAssessment from "@/content/assessments/rate-motion.json";
 import naturalNumbersAssessment from "@/content/assessments/natural-numbers.json";
 import integersAddSubAssessment from "@/content/assessments/integers-add-sub.json";
 import integersMulDivAssessment from "@/content/assessments/integers-mul-div.json";
@@ -34,4 +39,9 @@ export const ASSESSMENT_INDEX: Record<string, unknown> = {
   "assessments/central-symmetry.json": centralSymmetryAssessment,
   "assessments/point-image.json": pointImageAssessment,
   "assessments/center-axis.json": centerAxisAssessment,
+  "assessments/proportion.json": proportionAssessment,
+  "assessments/percent.json": percentAssessment,
+  "assessments/measurement-units.json": measurementUnitsAssessment,
+  "assessments/map-scale.json": mapScaleAssessment,
+  "assessments/rate-motion.json": rateMotionAssessment,
 };

@@ -272,47 +272,67 @@
       "unitId": 5,
       "order": 1,
       "title": "التناسب",
-      "sourcePage": 75,
-      "status": "pending"
+      "sourcePage": 84,
+      "status": "published",
+      "key": "proportion",
+      "contentRef": "lesson-17.json",
+      "assessmentRef": "assessments/proportion.json",
+      "practiceRef": "practice/proportion.json"
     },
     {
       "id": 18,
       "unitId": 5,
       "order": 2,
       "title": "النسبة المئوية",
-      "sourcePage": 84,
-      "status": "pending"
+      "sourcePage": 90,
+      "status": "published",
+      "key": "percent",
+      "contentRef": "lesson-18.json",
+      "assessmentRef": "assessments/percent.json",
+      "practiceRef": "practice/percent.json"
     },
     {
       "id": 19,
       "unitId": 5,
       "order": 3,
-      "title": "عنوان الدرس غير واضح في الفهرس",
-      "sourcePage": 90,
-      "status": "pending"
+      "title": "وحدات القياس",
+      "sourcePage": 94,
+      "status": "published",
+      "key": "measurement-units",
+      "contentRef": "lesson-19.json",
+      "assessmentRef": "assessments/measurement-units.json",
+      "practiceRef": "practice/measurement-units.json"
     },
     {
       "id": 20,
       "unitId": 5,
       "order": 4,
-      "title": "وحدات القياس",
-      "sourcePage": 94,
-      "status": "pending"
+      "title": "مقياس الرسم",
+      "sourcePage": 98,
+      "status": "published",
+      "key": "map-scale",
+      "contentRef": "lesson-20.json",
+      "assessmentRef": "assessments/map-scale.json",
+      "practiceRef": "practice/map-scale.json"
     },
     {
       "id": 21,
       "unitId": 5,
       "order": 5,
-      "title": "مقياس الرسم",
-      "sourcePage": 98,
-      "status": "pending"
+      "title": "المعدّل والحركة المنتظمة",
+      "sourcePage": 101,
+      "status": "published",
+      "key": "rate-motion",
+      "contentRef": "lesson-21.json",
+      "assessmentRef": "assessments/rate-motion.json",
+      "practiceRef": "practice/rate-motion.json"
     },
     {
       "id": 22,
       "unitId": 5,
       "order": 6,
-      "title": "الطول والحركة المنتظمة",
-      "sourcePage": 101,
+      "title": "بانتظار مصدر إضافي",
+      "sourcePage": 97,
       "status": "pending"
     },
     {

@@ -3,6 +3,11 @@ import quadrilateral12 from "@/content/practice/parallelogram-tests.json";
 import centralSymmetryPractice from "@/content/practice/central-symmetry.json";
 import pointImagePractice from "@/content/practice/point-image.json";
 import centerAxisPractice from "@/content/practice/center-axis.json";
+import proportionPractice from "@/content/practice/proportion.json";
+import percentPractice from "@/content/practice/percent.json";
+import measurementUnitsPractice from "@/content/practice/measurement-units.json";
+import mapScalePractice from "@/content/practice/map-scale.json";
+import rateMotionPractice from "@/content/practice/rate-motion.json";
 import naturalNumbersPractice from "@/content/practice/natural-numbers.json";
 import integersAddSubPractice from "@/content/practice/integers-add-sub.json";
 import integersMulDivPractice from "@/content/practice/integers-mul-div.json";
@@ -33,4 +38,9 @@ export const PRACTICE_INDEX: Record<string, unknown> = {
   "practice/central-symmetry.json": centralSymmetryPractice,
   "practice/point-image.json": pointImagePractice,
   "practice/center-axis.json": centerAxisPractice,
+  "practice/proportion.json": proportionPractice,
+  "practice/percent.json": percentPractice,
+  "practice/measurement-units.json": measurementUnitsPractice,
+  "practice/map-scale.json": mapScalePractice,
+  "practice/rate-motion.json": rateMotionPractice,
 };

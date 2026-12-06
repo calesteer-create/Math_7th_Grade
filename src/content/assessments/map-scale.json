@@ -1,0 +1,81 @@
+{
+  "lessonId": 20,
+  "revision": "u5-scale-v1",
+  "source": "تقييم أصلي مستقل عن أسئلة الكتاب",
+  "skills": {
+    "ratio": "حساب مقياس الرسم",
+    "real": "إيجاد البعد الحقيقي",
+    "draw": "إيجاد البعد على الرسم"
+  },
+  "questions": [
+    {
+      "origin": "original",
+      "skill": "ratio",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "إذا كانت 5 cm على الخريطة تقابل 1 km فما المقياس بعد توحيد الواحدات إلى cm؟",
+      "options": [
+        "\\(\\frac{1}{20000}\\)",
+        "\\(\\frac{1}{200}\\)",
+        "\\(\\frac{1}{5}\\)"
+      ],
+      "answer": "0",
+      "explanation": "نحوّل الكيلومتر إلى سنتيمتر ثم نبسط النسبة فنحصل على \\(\\frac{1}{20000}\\)."
+    },
+    {
+      "origin": "original",
+      "skill": "ratio",
+      "type": "truefalse",
+      "difficulty": "easy",
+      "question": "مقياس الرسم نسبة بلا واحدة.",
+      "answer": "true",
+      "explanation": "نسبة مقدارين للواحدة نفسها."
+    },
+    {
+      "origin": "original",
+      "skill": "real",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "مقياس (\\frac{1}{100}) وقطعة على الرسم طولها 5 cm. طولها الحقيقي؟",
+      "options": [
+        "5 m",
+        "50 cm",
+        "100 cm"
+      ],
+      "answer": "0",
+      "explanation": "5 في 100 يساوي 500 cm يساوي 5 m."
+    },
+    {
+      "origin": "original",
+      "skill": "real",
+      "type": "fill",
+      "difficulty": "medium",
+      "question": "مقياس (\\frac{1}{50}) وطول على الرسم 4 cm. الطول الحقيقي بالسنتيمتر؟",
+      "answer": "200",
+      "explanation": "4 في 50 يساوي 200 cm."
+    },
+    {
+      "origin": "original",
+      "skill": "draw",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "بعد حقيقي 6 km ومقياس واحد إلى خمسين ألفًا. البعد على الخريطة؟",
+      "options": [
+        "12 cm",
+        "6 cm",
+        "60 cm"
+      ],
+      "answer": "0",
+      "explanation": "نحوّل ثم نقسم على خمسين ألفًا فنحصل على 12 cm."
+    },
+    {
+      "origin": "original",
+      "skill": "draw",
+      "type": "truefalse",
+      "difficulty": "medium",
+      "question": "عند حساب المساحة الحقيقية نضرب بعدي الرسم في المقياس ثم نضرب الناتجين.",
+      "answer": "true",
+      "explanation": "كل بعد يُحوَّل أولًا."
+    }
+  ]
+}

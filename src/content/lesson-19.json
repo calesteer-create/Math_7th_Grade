@@ -1,0 +1,353 @@
+{
+  "lessonId": 19,
+  "title": "وحدات القياس",
+  "goals": "أصنّف وحدات الطول والمساحة والحجم والكتلة والزمن، وأحوّل بينها بقوى العشرة وبعوامل الزمن 60 و 24.",
+  "source": "كتاب الرياضيات — الصف السابع — الوحدة الخامسة — الدرس الثالث (ص 94–96)",
+  "sourcePage": 94,
+  "assessmentRef": "assessments/measurement-units.json",
+  "practiceRef": "practice/measurement-units.json",
+  "content": {
+    "intro": [
+      {
+        "kind": "lead",
+        "origin": "supplement",
+        "title": "السلم المتري",
+        "text": "الوحدة الأساسية للطول هي المتر، وللمساحة المتر المربع، وللحجم المتر المكعب، وللكتلة الغرام، وللزمن الثانية."
+      },
+      {
+        "kind": "book",
+        "origin": "book",
+        "source": "صلة الدرس، ص 94",
+        "title": "صلة الدرس",
+        "text": "تعلّمت سابقًا قوى العدد عشرة، والآن سوف تتعلّم كيف يمكنك استعمالها في التحويل بين وحدات القياس."
+      },
+      {
+        "kind": "book",
+        "origin": "book",
+        "source": "معلومة، ص 94",
+        "title": "معلومة",
+        "text": "اللتر: \\(1\\,\\mathrm{L}=1000\\,\\mathrm{cm}^3\\). الطن: \\(1\\,\\mathrm{ton}=1000\\,\\mathrm{kg}\\). القرن  يساوي  100 سنة. العقد  يساوي  10 سنوات. السنة الشمسية  يساوي  365 يومًا. السنة الكبيسة  يساوي  366 يومًا."
+      },
+      {
+        "kind": "book",
+        "origin": "book",
+        "source": "النظام الستيني، ص 94",
+        "title": "النظام الستيني",
+        "text": "اعتمد البابليون منذ 5000 عام على تقسيم اليوم إلى 24 جزءًا حيث يمثّل الساعة وقسّموا الساعة إلى 60 دقيقة والدقيقة إلى 60 ثانية."
+      }
+    ],
+    "discover": [
+      {
+        "kind": "activity",
+        "origin": "book",
+        "source": "انطلاقة نشطة، ص 94",
+        "title": "صنّف الوحدات",
+        "text": "ضع إشارة لكل وحدة في عمود واحد فقط: طول، مساحة، حجم، كتلة، زمن. ثم اكتب في دفترك وحدات قياس كلّ من: الطول، المساحة، الحجم، الكتلة، الزمن."
+      }
+    ],
+    "explain": [
+      {
+        "kind": "guide",
+        "origin": "supplement",
+        "title": "سلالم الوحدات والتحويل",
+        "intro": "للصعود في السلم نضرب، وللنزول نقسم، والعامل 10 للطول والكتلة، و 100 للمساحة، و 1000 للحجم.",
+        "sections": [
+          {
+            "title": "قوى العشرة والسلالم",
+            "blocks": [
+              {
+                "kind": "bookFigure",
+                "origin": "book",
+                "source": "ص 95",
+                "figure": "unitConvertTable"
+              },
+              {
+                "kind": "book",
+                "origin": "book",
+                "source": "تعلّم، ص 95",
+                "title": "الوحدات الأساسية",
+                "text": "في نظام القياس المتري الوحدة الأساسية لقياس الطول هي المتر، ولقياس المساحة هي المتر المربّع، ولقياس الحجم هي المتر المكعّب، ولقياس الكتلة هي الغرام، ولقياس الزمن هي الثانية."
+              },
+              {
+                "kind": "bookFigure",
+                "origin": "book",
+                "source": "ص 95",
+                "figure": "unitStairsLength"
+              },
+              {
+                "kind": "bookFigure",
+                "origin": "book",
+                "source": "ص 95",
+                "figure": "unitStairsArea"
+              },
+              {
+                "kind": "bookFigure",
+                "origin": "book",
+                "source": "ص 96",
+                "figure": "unitStairsVolume"
+              },
+              {
+                "kind": "bookFigure",
+                "origin": "book",
+                "source": "ص 96",
+                "figure": "unitStairsMass"
+              },
+              {
+                "kind": "bookFigure",
+                "origin": "book",
+                "source": "ص 96",
+                "figure": "unitTimeTable"
+              },
+              {
+                "kind": "mistake",
+                "origin": "supplement",
+                "title": "خطأ شائع",
+                "text": "تحويل المساحة ليس كتحويل الطول: بين m و cm للطول  في 100، أما للمساحة  في 10000 لأن \\(1\\,\\mathrm{m}^2=10000\\,\\mathrm{cm}^2\\)."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "lab": [
+      {
+        "kind": "labtool",
+        "origin": "supplement",
+        "tool": "numberline"
+      }
+    ],
+    "check": [
+      {
+        "kind": "check",
+        "origin": "supplement",
+        "question": "الوحدة الأساسية للطول هي:",
+        "answer": "المتر",
+        "options": [
+          "الكيلومتر",
+          "المتر",
+          "السنتيمتر"
+        ],
+        "correctOption": 1,
+        "hint": "."
+      },
+      {
+        "kind": "check",
+        "origin": "supplement",
+        "question": "العامل بين درجتين متجاورتين في سلم المساحة هو:",
+        "answer": "100",
+        "options": [
+          "10",
+          "100",
+          "1000"
+        ],
+        "correctOption": 1,
+        "hint": "المساحة مربعات."
+      }
+    ],
+    "apply": [
+      {
+        "kind": "exercise",
+        "origin": "book",
+        "source": "مثال، ص 96",
+        "title": "1 · 25 g إلى kg",
+        "text": "\\(25\\,\\mathrm{g}=\\ldots\\,\\mathrm{kg}\\)",
+        "practiceId": "unit-g-kg"
+      },
+      {
+        "kind": "exercise",
+        "origin": "book",
+        "source": "مثال، ص 96",
+        "title": "2 · 3000 dm² إلى m²",
+        "text": "\\(3000\\,\\mathrm{dm}^2=\\ldots\\,\\mathrm{m}^2\\)",
+        "practiceId": "unit-dm2"
+      },
+      {
+        "kind": "exercise",
+        "origin": "book",
+        "source": "مثال، ص 96",
+        "title": "3 · 5 L إلى cm³",
+        "text": "\\(5\\,\\ell=\\ldots\\,\\mathrm{cm}^3\\)",
+        "practiceId": "unit-liter"
+      },
+      {
+        "kind": "exercise",
+        "origin": "book",
+        "source": "مثال، ص 96",
+        "title": "4 · 1 cm  يساوي  0.01 …",
+        "text": "\\(1\\,\\mathrm{cm}=0.01\\,\\ldots\\)",
+        "practiceId": "unit-cm"
+      },
+      {
+        "kind": "exercise",
+        "origin": "book",
+        "source": "مثال، ص 96",
+        "title": "5 · 34 min إلى ثوانٍ",
+        "text": "\\(34\\,\\mathrm{min}=2040\\,\\ldots\\)",
+        "practiceId": "unit-min"
+      },
+      {
+        "kind": "exercise",
+        "origin": "book",
+        "source": "مثال، ص 96",
+        "title": "6 · 5 ton",
+        "text": "\\(5\\,\\mathrm{ton}=5000\\,\\ldots\\)",
+        "practiceId": "unit-ton"
+      }
+    ],
+    "summary": [
+      {
+        "kind": "summary",
+        "origin": "book",
+        "source": "ص 94–96",
+        "title": "ملخص وحدات القياس",
+        "items": [
+          "الطول: عامل 10. المساحة: 100. الحجم: 1000. الكتلة: 10.",
+          "\\(1\\,\\mathrm{L}=1\\,\\mathrm{dm}^3=1000\\,\\mathrm{cm}^3\\).",
+          "\\(1\\,\\mathrm{t}=1000\\,\\mathrm{kg}\\).",
+          "الزمن: 60 ثانية في الدقيقة، 60 دقيقة في الساعة، 24 ساعة في اليوم."
+        ]
+      }
+    ]
+  },
+  "notebook": [
+    {
+      "id": "unit-base-sheet",
+      "title": "الورقة 1: الوحدات الأساسية",
+      "writingTask": "اكتب الوحدة الأساسية لكل مقدار.",
+      "blocks": [
+        {
+          "kind": "law",
+          "origin": "supplement",
+          "title": "الأساسيات",
+          "text": "متر، متر مربع، متر مكعب، غرام، ثانية."
+        }
+      ]
+    },
+    {
+      "id": "unit-length-sheet",
+      "title": "الورقة 2: سلم الطول",
+      "writingTask": "ارسم سلم الطول من mm إلى km.",
+      "blocks": [
+        {
+          "kind": "bookFigure",
+          "origin": "supplement",
+          "figure": "unitStairsLength"
+        }
+      ]
+    },
+    {
+      "id": "unit-area-sheet",
+      "title": "الورقة 3: المساحة والحجم",
+      "writingTask": "اكتب عاملي 100 و 1000.",
+      "blocks": [
+        {
+          "kind": "bookFigure",
+          "origin": "supplement",
+          "figure": "unitStairsArea"
+        }
+      ]
+    },
+    {
+      "id": "unit-time-sheet",
+      "title": "الورقة 4: الزمن",
+      "writingTask": "اكتب تحويلات 60 و 24.",
+      "blocks": [
+        {
+          "kind": "bookFigure",
+          "origin": "supplement",
+          "figure": "unitTimeTable"
+        }
+      ]
+    }
+  ],
+  "solutions": [
+    {
+      "order": 1,
+      "title": "1 · 25 g",
+      "source": "مثال، ص 96",
+      "question": "\\(25\\,\\mathrm{g}\\) كم \\(\\mathrm{kg}\\)؟",
+      "answer": "0.025 kg",
+      "steps": [
+        "من الغرام إلى الكيلوغرام درجتان نقسم على ألف.",
+        "\\(25\\div 1000=0.025\\)"
+      ],
+      "law": "\\(1\\,\\mathrm{kg}=1000\\,\\mathrm{g}\\).",
+      "commonMistakes": [
+        "كتابة 0.25."
+      ]
+    },
+    {
+      "order": 2,
+      "title": "2 · 3000 dm²",
+      "source": "مثال، ص 96",
+      "question": "\\(3000\\,\\mathrm{dm}^2\\) كم \\(\\mathrm{m}^2\\)؟",
+      "answer": "30 m²",
+      "steps": [
+        "\\(1\\,\\mathrm{m}^2=100\\,\\mathrm{dm}^2\\)",
+        "\\(3000\\div 100=30\\)"
+      ],
+      "law": "عامل المساحة 100.",
+      "commonMistakes": [
+        "القسمة على 10 فقط."
+      ]
+    },
+    {
+      "order": 3,
+      "title": "3 · 5 L",
+      "source": "مثال، ص 96",
+      "question": "\\(5\\,\\mathrm{L}\\) كم \\(\\mathrm{cm}^3\\)؟",
+      "answer": "5000 cm³",
+      "steps": [
+        "\\(1\\,\\mathrm{L}=1000\\,\\mathrm{cm}^3\\)",
+        "\\(5\\times 1000=5000\\)"
+      ],
+      "law": "اللتر والمتر المكعب.",
+      "commonMistakes": [
+        "الخلط مع mm³."
+      ]
+    },
+    {
+      "order": 4,
+      "title": "4 · 1 cm",
+      "source": "مثال، ص 96",
+      "question": "\\(1\\,\\mathrm{cm}=0.01\\) ماذا؟",
+      "answer": "m",
+      "steps": [
+        "\\(1\\,\\mathrm{m}=100\\,\\mathrm{cm}\\) إذن \\(1\\,\\mathrm{cm}=0.01\\,\\mathrm{m}\\)"
+      ],
+      "law": "سلم الطول.",
+      "commonMistakes": [
+        "كتابة km."
+      ]
+    },
+    {
+      "order": 5,
+      "title": "5 · 34 min",
+      "source": "مثال، ص 96",
+      "question": "\\(34\\,\\mathrm{min}=2040\\) ماذا؟",
+      "answer": "s",
+      "steps": [
+        "\\(34\\times 60=2040\\) ثانية."
+      ],
+      "law": "الدقيقة 60 ثانية.",
+      "commonMistakes": [
+        "الضرب في 24."
+      ]
+    },
+    {
+      "order": 6,
+      "title": "6 · 5 ton",
+      "source": "مثال، ص 96",
+      "question": "\\(5\\,\\mathrm{ton}=5000\\) ماذا؟",
+      "answer": "kg",
+      "steps": [
+        "\\(1\\,\\mathrm{t}=1000\\,\\mathrm{kg}\\)",
+        "\\(5\\times 1000=5000\\,\\mathrm{kg}\\)"
+      ],
+      "law": "الطن.",
+      "commonMistakes": [
+        "كتابة g."
+      ]
+    }
+  ]
+}
