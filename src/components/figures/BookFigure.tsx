@@ -14,6 +14,7 @@ import ParallelLinesBookFigure from "@/components/figures/ParallelLinesFigures";
 import CentralSymmetryFigure from "@/components/figures/CentralSymmetryFigures";
 import PointImageFigure from "@/components/figures/PointImageFigures";
 import CenterAxisFigure from "@/components/figures/CenterAxisFigures";
+import RatioBookFigure from "@/components/figures/RatioFigures";
 import type { NaturalFigureKind } from "@/lib/natural-numbers";
 import { INTEGER_FIGURE_KINDS, type IntegerFigureKind } from "@/lib/integers";
 import { INTEGER_MUL_DIV_FIGURE_KINDS, type IntegersMulDivFigureKind } from "@/lib/integers-mul-div";
@@ -28,8 +29,9 @@ import { PARALLEL_FIGURE_KINDS, type ParallelFigureKind } from "@/lib/parallel-l
 import { CENTRAL_FIGURE_KINDS, type CentralFigureKind } from "@/lib/central-symmetry";
 import { POINT_FIGURE_KINDS, type PointFigureKind } from "@/lib/point-image";
 import { CENTER_AXIS_FIGURE_KINDS, type CenterAxisFigureKind } from "@/lib/center-axis-symmetry";
+import { RATIO_FIGURE_KINDS, type RatioFigureKind } from "@/lib/ratio-proportion";
 
-export type BookFigureKind = NaturalFigureKind | IntegerFigureKind | IntegersMulDivFigureKind | RationalFigureKind | OperationsFigureKind | CoordinateFigureKind | AlgebraFigureKind | EquationsFigureKind | ParallelogramFigureKind | AreaFigureKind | ParallelFigureKind | QuadFigureKind | CentralFigureKind | PointFigureKind | CenterAxisFigureKind;
+export type BookFigureKind = NaturalFigureKind | IntegerFigureKind | IntegersMulDivFigureKind | RationalFigureKind | OperationsFigureKind | CoordinateFigureKind | AlgebraFigureKind | EquationsFigureKind | ParallelogramFigureKind | AreaFigureKind | ParallelFigureKind | QuadFigureKind | CentralFigureKind | PointFigureKind | CenterAxisFigureKind | RatioFigureKind;
 
 export default function BookFigure({ figure, neutral }: { figure: BookFigureKind; neutral?: boolean }) {
   if ((QUAD_FIGURE_KINDS as readonly string[]).includes(figure)) return <QuadrilateralFigure kind={figure as QuadFigureKind} neutral={neutral}/>;
@@ -50,6 +52,9 @@ export default function BookFigure({ figure, neutral }: { figure: BookFigureKind
   }
   if ((CENTER_AXIS_FIGURE_KINDS as readonly string[]).includes(figure)) {
     return <CenterAxisFigure kind={figure as CenterAxisFigureKind} />;
+  }
+  if ((RATIO_FIGURE_KINDS as readonly string[]).includes(figure)) {
+    return <RatioBookFigure figure={figure as RatioFigureKind} />;
   }
   if ((ALGEBRA_FIGURE_KINDS as readonly string[]).includes(figure)) {
     return <AlgebraBookFigure figure={figure as AlgebraFigureKind} />;

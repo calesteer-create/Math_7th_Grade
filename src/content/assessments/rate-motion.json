@@ -1,0 +1,81 @@
+{
+  "lessonId": 21,
+  "revision": "u5-rate-v1",
+  "source": "تقييم أصلي مستقل عن أسئلة الكتاب",
+  "skills": {
+    "rate": "حساب المعدّل",
+    "uniform": "الحركة المنتظمة",
+    "speed": "السرعة والمسافة والزمن"
+  },
+  "questions": [
+    {
+      "origin": "original",
+      "skill": "rate",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "آلة تنتج 18 قطعة في 6 دقائق. معدّل القطعة في الدقيقة؟",
+      "options": [
+        "3",
+        "6",
+        "18"
+      ],
+      "answer": "0",
+      "explanation": "18 قسمة 6 يساوي 3."
+    },
+    {
+      "origin": "original",
+      "skill": "rate",
+      "type": "truefalse",
+      "difficulty": "easy",
+      "question": "المعدّل يقارن كميتين وحدتاهما مختلفتان.",
+      "answer": "true",
+      "explanation": "تعريف الكتاب."
+    },
+    {
+      "origin": "original",
+      "skill": "uniform",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "الحركة منتظمة إذا:",
+      "options": [
+        "تناسبت المسافات مع الأزمنة",
+        "توقفت السيارة",
+        "تغيرت السرعة"
+      ],
+      "answer": "0",
+      "explanation": "تعريف الحركة المنتظمة."
+    },
+    {
+      "origin": "original",
+      "skill": "speed",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "دراجة تقطع 36 km في 3 h. سرعتها؟",
+      "options": [
+        "12 km/h",
+        "36 km/h",
+        "9 km/h"
+      ],
+      "answer": "0",
+      "explanation": "36 قسمة 3 يساوي 12."
+    },
+    {
+      "origin": "original",
+      "skill": "speed",
+      "type": "fill",
+      "difficulty": "hard",
+      "question": "سرعة 40 km/h وزمن ساعتين. المسافة بالكيلومتر؟",
+      "answer": "80",
+      "explanation": "40 في 2 يساوي 80."
+    },
+    {
+      "origin": "original",
+      "skill": "uniform",
+      "type": "truefalse",
+      "difficulty": "medium",
+      "question": "إذا كانت نسب المسافة إلى الزمن غير متساوية فالحركة غير منتظمة.",
+      "answer": "true",
+      "explanation": "شرط التناسب مفقود."
+    }
+  ]
+}

@@ -1,0 +1,288 @@
+{
+  "lessonId": 21,
+  "revision": "u5-rate-v1",
+  "exercises": [
+    {
+      "key": "rate-cars-a",
+      "sourceOrder": 1,
+      "view": {
+        "kind": "quad-fields",
+        "title": "1 · سيارات A",
+        "instruction": "12 سيارة في 6 ساعات. كم في 24 ساعة؟",
+        "fields": [
+          {
+            "key": "answer",
+            "label": "العدد",
+            "type": "choice",
+            "choices": [
+              "48 سيارة",
+              "24 سيارة",
+              "12 سيارة"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "answer": "48 سيارة"
+      },
+      "hints": [
+        "معدّل ساعتين لكل سيارتين: 2 في الساعة."
+      ],
+      "mistakes": {
+        "answer": "2 في 24 يساوي 48."
+      },
+      "solution": {
+        "steps": [
+          {
+            "title": "المعدّل",
+            "text": "2 سيارة/ساعة."
+          },
+          {
+            "title": "الضرب",
+            "text": " في 24."
+          },
+          {
+            "title": "الناتج",
+            "text": "48."
+          }
+        ],
+        "final": "48 سيارة"
+      }
+    },
+    {
+      "key": "rate-read90",
+      "sourceOrder": 2,
+      "view": {
+        "kind": "quad-fields",
+        "title": "2 · 90 km/h",
+        "instruction": "كيف تقرأ 90 km/h؟",
+        "fields": [
+          {
+            "key": "answer",
+            "label": "القراءة",
+            "type": "choice",
+            "choices": [
+              "90 كيلومترا في ساعة واحدة",
+              "90 كيلومترا في الدقيقة",
+              "90 مترا في الساعة"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "answer": "90 كيلومترا في ساعة واحدة"
+      },
+      "hints": [
+        "h تعني الساعة."
+      ],
+      "mistakes": {
+        "answer": "كيلومتر في الساعة."
+      },
+      "solution": {
+        "steps": [
+          {
+            "title": "الرمز",
+            "text": "km مسافة و h زمن."
+          },
+          {
+            "title": "المعنى",
+            "text": "في ساعة واحدة."
+          },
+          {
+            "title": "القراءة",
+            "text": "90 كيلومترًا في ساعة."
+          }
+        ],
+        "final": "90 كيلومترا في ساعة واحدة"
+      }
+    },
+    {
+      "key": "rate-milk",
+      "sourceOrder": 3,
+      "view": {
+        "kind": "quad-fields",
+        "title": "3 · الحليب",
+        "instruction": "3 kg حليب → 1 kg لبن. لـ 4 kg لبن؟",
+        "fields": [
+          {
+            "key": "answer",
+            "label": "الحليب",
+            "type": "choice",
+            "choices": [
+              "12 kg",
+              "4 kg",
+              "7 kg"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "answer": "12 kg"
+      },
+      "hints": [
+        "اضرب في 4."
+      ],
+      "mistakes": {
+        "answer": "3 في 4 يساوي 12."
+      },
+      "solution": {
+        "steps": [
+          {
+            "title": "النسبة",
+            "text": "3 إلى 1."
+          },
+          {
+            "title": "التناسب",
+            "text": "\\(x/4=3.\\)"
+          },
+          {
+            "title": "الناتج",
+            "text": "12."
+          }
+        ],
+        "final": "12 kg"
+      }
+    },
+    {
+      "key": "rate-tv",
+      "sourceOrder": 4,
+      "view": {
+        "kind": "quad-fields",
+        "title": "4 · التلفاز",
+        "instruction": "40 تلفازًا في ساعتين. كم في 20 دقيقة؟",
+        "fields": [
+          {
+            "key": "answer",
+            "label": "العدد",
+            "type": "choice",
+            "choices": [
+              "ثلثا عشرين تلفازا",
+              "20 تلفازا",
+              "40 تلفازا"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "answer": "ثلثا عشرين تلفازا"
+      },
+      "hints": [
+        "ساعتان  يساوي  120 دقيقة."
+      ],
+      "mistakes": {
+        "answer": "(\\frac{40}{120}) في 20 يساوي (\\frac{20}{3})."
+      },
+      "solution": {
+        "steps": [
+          {
+            "title": "التوحيد",
+            "text": "120 دقيقة."
+          },
+          {
+            "title": "النسبة",
+            "text": "(\\frac{40}{120})."
+          },
+          {
+            "title": "الضرب",
+            "text": "(\\frac{20}{3})."
+          }
+        ],
+        "final": "ثلثا عشرين تلفازا"
+      }
+    },
+    {
+      "key": "rate-gull",
+      "sourceOrder": 5,
+      "view": {
+        "kind": "quad-fields",
+        "title": "5 · نورس",
+        "instruction": "20 km في 3 h. زمن 55 km؟",
+        "fields": [
+          {
+            "key": "answer",
+            "label": "الزمن",
+            "type": "choice",
+            "choices": [
+              "8.25 ساعة",
+              "5.5 ساعة",
+              "3 ساعة"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "answer": "8.25 ساعة"
+      },
+      "hints": [
+        "t يساوي 55 في (\\frac{3}{20})."
+      ],
+      "mistakes": {
+        "answer": "(\\frac{165}{20}) يساوي 8.25."
+      },
+      "solution": {
+        "steps": [
+          {
+            "title": "التناسب",
+            "text": "\\(t/55=3/20.\\)"
+          },
+          {
+            "title": "الحساب",
+            "text": "(\\frac{165}{20})."
+          },
+          {
+            "title": "الناتج",
+            "text": "8.25 ساعة."
+          }
+        ],
+        "final": "8.25 ساعة"
+      }
+    },
+    {
+      "key": "rate-plane",
+      "sourceOrder": 6,
+      "view": {
+        "kind": "quad-fields",
+        "title": "6 · الطائرة",
+        "instruction": "1220 km بسرعة 740 km/h. المسافة بسرعة 1110 في الزمن نفسه؟",
+        "fields": [
+          {
+            "key": "answer",
+            "label": "المسافة",
+            "type": "choice",
+            "choices": [
+              "1830 km",
+              "1220 km",
+              "740 km"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "answer": "1830 km"
+      },
+      "hints": [
+        "المسافة تتناسب مع السرعة عند ثبات الزمن."
+      ],
+      "mistakes": {
+        "answer": "1110 في 1220 قسمة 740 يساوي 1830."
+      },
+      "solution": {
+        "steps": [
+          {
+            "title": "الزمن",
+            "text": "(\\frac{1220}{740})."
+          },
+          {
+            "title": "الضرب",
+            "text": " في 1110."
+          },
+          {
+            "title": "الناتج",
+            "text": "1830 km."
+          }
+        ],
+        "final": "1830 km"
+      }
+    }
+  ]
+}

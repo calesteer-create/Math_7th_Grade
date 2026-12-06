@@ -1,0 +1,86 @@
+{
+  "lessonId": 19,
+  "revision": "u5-units-v1",
+  "source": "تقييم أصلي مستقل عن أسئلة الكتاب",
+  "skills": {
+    "classify": "تصنيف وحدات القياس",
+    "metric": "التحويل المتري",
+    "time": "تحويل وحدات الزمن"
+  },
+  "questions": [
+    {
+      "origin": "original",
+      "skill": "classify",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "الواحدة kg تقيس:",
+      "options": [
+        "الكتلة",
+        "الحجم",
+        "الطول"
+      ],
+      "answer": "0",
+      "explanation": "الكيلوغرام واحدة كتلة."
+    },
+    {
+      "origin": "original",
+      "skill": "classify",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "الواحدة cm² تقيس:",
+      "options": [
+        "المساحة",
+        "الطول",
+        "الحجم"
+      ],
+      "answer": "0",
+      "explanation": "المتر المربع وأجزاؤه للمساحة."
+    },
+    {
+      "origin": "original",
+      "skill": "metric",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "3 m كم cm؟",
+      "options": [
+        "300",
+        "30",
+        "3"
+      ],
+      "answer": "0",
+      "explanation": "1 m يساوي 100 cm."
+    },
+    {
+      "origin": "original",
+      "skill": "metric",
+      "type": "fill",
+      "difficulty": "medium",
+      "question": "2 L تساوي كم cm³؟",
+      "answer": "2000",
+      "explanation": "1 L يساوي 1000 cm³."
+    },
+    {
+      "origin": "original",
+      "skill": "time",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "ساعتان كم دقيقة؟",
+      "options": [
+        "120",
+        "24",
+        "60"
+      ],
+      "answer": "0",
+      "explanation": "2 في 60 يساوي 120."
+    },
+    {
+      "origin": "original",
+      "skill": "time",
+      "type": "truefalse",
+      "difficulty": "hard",
+      "question": "بين درجتين متجاورتين في سلم المساحة نضرب أو نقسم على 10.",
+      "answer": "false",
+      "explanation": "العامل 100 للمساحة."
+    }
+  ]
+}

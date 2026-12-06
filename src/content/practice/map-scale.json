@@ -1,0 +1,288 @@
+{
+  "lessonId": 20,
+  "revision": "u5-scale-v1",
+  "exercises": [
+    {
+      "key": "scale-syria",
+      "sourceOrder": 1,
+      "view": {
+        "kind": "quad-fields",
+        "title": "1 · مقياس سورية",
+        "instruction": "8 cm تقابل 800 km. ما المقياس؟",
+        "fields": [
+          {
+            "key": "answer",
+            "label": "المقياس",
+            "type": "choice",
+            "choices": [
+              "1/10000000",
+              "1/100000",
+              "1/800"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "answer": "1/10000000"
+      },
+      "hints": [
+        "حوّل 800 km إلى cm أولًا."
+      ],
+      "mistakes": {
+        "answer": "800 km  يساوي  80000000 cm."
+      },
+      "solution": {
+        "steps": [
+          {
+            "title": "التحويل",
+            "text": "800 km يساوي 80000000 cm."
+          },
+          {
+            "title": "النسبة",
+            "text": "8 على 80000000."
+          },
+          {
+            "title": "التبسيط",
+            "text": "(\\frac{1}{10000000})."
+          }
+        ],
+        "final": "\\frac{1}{10000000}"
+      }
+    },
+    {
+      "key": "scale-width",
+      "sourceOrder": 2,
+      "view": {
+        "kind": "quad-fields",
+        "title": "2 · العرض",
+        "instruction": "العرض على الرسم 6 cm بالمقياس السابق.",
+        "fields": [
+          {
+            "key": "answer",
+            "label": "العرض",
+            "type": "choice",
+            "choices": [
+              "600 km",
+              "60 km",
+              "6 km"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "answer": "600 km"
+      },
+      "hints": [
+        "اضرب في 10000000 ثم حوّل إلى km."
+      ],
+      "mistakes": {
+        "answer": "6 في 10000000 cm  يساوي  600 km."
+      },
+      "solution": {
+        "steps": [
+          {
+            "title": "المقياس",
+            "text": "(\\frac{1}{10000000})."
+          },
+          {
+            "title": "الضرب",
+            "text": "6 في 10000000 cm."
+          },
+          {
+            "title": "التحويل",
+            "text": "600 km."
+          }
+        ],
+        "final": "600 km"
+      }
+    },
+    {
+      "key": "scale-hama",
+      "sourceOrder": 3,
+      "view": {
+        "kind": "quad-fields",
+        "title": "3 · دمشق وحماه",
+        "instruction": "1.6 cm على الخريطة نفسها.",
+        "fields": [
+          {
+            "key": "answer",
+            "label": "المسافة",
+            "type": "choice",
+            "choices": [
+              "160 km",
+              "16 km",
+              "1.6 km"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "answer": "160 km"
+      },
+      "hints": [
+        "نفس المقياس."
+      ],
+      "mistakes": {
+        "answer": "1.6 في 10000000 cm يساوي 160 km."
+      },
+      "solution": {
+        "steps": [
+          {
+            "title": "المقياس",
+            "text": "ثابت."
+          },
+          {
+            "title": "الضرب",
+            "text": "1.6 في 10000000 cm."
+          },
+          {
+            "title": "التحويل",
+            "text": "160 km."
+          }
+        ],
+        "final": "160 km"
+      }
+    },
+    {
+      "key": "scale-table",
+      "sourceOrder": 4,
+      "view": {
+        "kind": "quad-fields",
+        "title": "4 · الجدول",
+        "instruction": "7 cm تقابل 1400 cm. ما مقياس الرسم؟",
+        "fields": [
+          {
+            "key": "answer",
+            "label": "المقياس",
+            "type": "choice",
+            "choices": [
+              "1/200",
+              "1/20",
+              "7/1400"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "answer": "1/200"
+      },
+      "hints": [
+        "بسّط (\\frac{7}{1400})."
+      ],
+      "mistakes": {
+        "answer": "(\\frac{7}{1400}) يساوي (\\frac{1}{200})."
+      },
+      "solution": {
+        "steps": [
+          {
+            "title": "النسبة",
+            "text": "(\\frac{7}{1400})."
+          },
+          {
+            "title": "القسمة",
+            "text": "اقسم على 7."
+          },
+          {
+            "title": "الناتج",
+            "text": "(\\frac{1}{200})."
+          }
+        ],
+        "final": "\\frac{1}{200}"
+      }
+    },
+    {
+      "key": "scale-insect",
+      "sourceOrder": 5,
+      "view": {
+        "kind": "quad-fields",
+        "title": "5 · الحشرة",
+        "instruction": "حشرة 3 mm طولها في الرسم 45 cm وقرنها 12 cm. طول القرن الحقيقي؟",
+        "fields": [
+          {
+            "key": "answer",
+            "label": "القرن",
+            "type": "choice",
+            "choices": [
+              "0.8 mm",
+              "3 mm",
+              "12 mm"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "answer": "0.8 mm"
+      },
+      "hints": [
+        "المقياس  يساوي  450 mm / 3 mm  يساوي  150."
+      ],
+      "mistakes": {
+        "answer": "120 mm  قسمة  150  يساوي  0.8 mm."
+      },
+      "solution": {
+        "steps": [
+          {
+            "title": "المقياس",
+            "text": "450 قسمة 3 يساوي 150."
+          },
+          {
+            "title": "القرن على الرسم",
+            "text": "120 mm."
+          },
+          {
+            "title": "الحقيقي",
+            "text": "0.8 mm."
+          }
+        ],
+        "final": "0.8 mm"
+      }
+    },
+    {
+      "key": "scale-office",
+      "sourceOrder": 6,
+      "view": {
+        "kind": "quad-fields",
+        "title": "6 · المكتب",
+        "instruction": "6.7 cm  في  7 cm ومقياس (\\frac{1}{200}). المساحة الحقيقية؟",
+        "fields": [
+          {
+            "key": "answer",
+            "label": "المساحة",
+            "type": "choice",
+            "choices": [
+              "187.6 متر مربع",
+              "18.76 متر مربع",
+              "46.9 متر مربع"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "answer": "187.6 متر مربع"
+      },
+      "hints": [
+        "حوّل كل بعد إلى متر بعد الضرب في 200."
+      ],
+      "mistakes": {
+        "answer": "13.4 m  في  14 m  يساوي  187.6 m²."
+      },
+      "solution": {
+        "steps": [
+          {
+            "title": "العرض",
+            "text": "13.4 m."
+          },
+          {
+            "title": "الطول",
+            "text": "14 m."
+          },
+          {
+            "title": "المساحة",
+            "text": "187.6 m²."
+          }
+        ],
+        "final": "187.6 متر مربع"
+      }
+    }
+  ]
+}

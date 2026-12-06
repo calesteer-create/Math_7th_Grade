@@ -13,8 +13,9 @@ import { PARALLEL_FIGURE_KINDS, PARALLEL_STUDIO_MODES, type ParallelFigureKind, 
 import { CENTRAL_FIGURE_KINDS, CENTRAL_STUDIO_MODES, type CentralFigureKind, type CentralStudioMode } from "@/lib/central-symmetry";
 import { POINT_FIGURE_KINDS, POINT_STUDIO_MODES, type PointFigureKind, type PointStudioMode } from "@/lib/point-image";
 import { CENTER_AXIS_FIGURE_KINDS, CENTER_AXIS_STUDIO_MODES, type CenterAxisFigureKind, type CenterAxisStudioMode } from "@/lib/center-axis-symmetry";
+import { RATIO_FIGURE_KINDS, type RatioFigureKind } from "@/lib/ratio-proportion";
 
-export type FigureKind = NaturalFigureKind | IntegerFigureKind | IntegersMulDivFigureKind | RationalFigureKind | OperationsFigureKind | CoordinateFigureKind | AlgebraFigureKind | EquationsFigureKind | ParallelogramFigureKind | AreaFigureKind | ParallelFigureKind | QuadFigureKind | CentralFigureKind | PointFigureKind | CenterAxisFigureKind;
+export type FigureKind = NaturalFigureKind | IntegerFigureKind | IntegersMulDivFigureKind | RationalFigureKind | OperationsFigureKind | CoordinateFigureKind | AlgebraFigureKind | EquationsFigureKind | ParallelogramFigureKind | AreaFigureKind | ParallelFigureKind | QuadFigureKind | CentralFigureKind | PointFigureKind | CenterAxisFigureKind | RatioFigureKind;
 export type ContentOrigin = "book" | "supplement";
 export const EXTRA_EXPLANATION_LABEL = "شرح إضافي للكتاب";
 
@@ -63,7 +64,7 @@ export const CONTENT_BLOCK_KINDS = [
   "check", "summary", "activity", "exercise", "guide", "labtool", "naturalStudio", "integersStudio", "integersMulDivStudio", "rationalStudio", "operationsStudio", "coordinateStudio", "algebraStudio", "equationsStudio", "parallelogramStudio", "parallelogramAreaStudio", "parallelLinesStudio", "quadrilateralStudio", "centralSymmetryStudio", "pointImageStudio", "centerAxisStudio", "bookFigure",
 ] as const;
 export type ContentBlockKind = (typeof CONTENT_BLOCK_KINDS)[number];
-export const FIGURE_KINDS = ["warmup", "counting", "numberLine", "placeValue", ...INTEGER_FIGURE_KINDS, ...INTEGER_MUL_DIV_FIGURE_KINDS, ...RATIONAL_FIGURE_KINDS, ...OPERATIONS_FIGURE_KINDS, ...COORDINATE_FIGURE_KINDS, ...ALGEBRA_FIGURE_KINDS, ...EQUATIONS_FIGURE_KINDS, ...PARALLELOGRAM_FIGURE_KINDS, ...AREA_FIGURE_KINDS, ...PARALLEL_FIGURE_KINDS, ...QUAD_FIGURE_KINDS, ...CENTRAL_FIGURE_KINDS, ...POINT_FIGURE_KINDS, ...CENTER_AXIS_FIGURE_KINDS] as const;
+export const FIGURE_KINDS = ["warmup", "counting", "numberLine", "placeValue", ...INTEGER_FIGURE_KINDS, ...INTEGER_MUL_DIV_FIGURE_KINDS, ...RATIONAL_FIGURE_KINDS, ...OPERATIONS_FIGURE_KINDS, ...COORDINATE_FIGURE_KINDS, ...ALGEBRA_FIGURE_KINDS, ...EQUATIONS_FIGURE_KINDS, ...PARALLELOGRAM_FIGURE_KINDS, ...AREA_FIGURE_KINDS, ...PARALLEL_FIGURE_KINDS, ...QUAD_FIGURE_KINDS, ...CENTRAL_FIGURE_KINDS, ...POINT_FIGURE_KINDS, ...CENTER_AXIS_FIGURE_KINDS, ...RATIO_FIGURE_KINDS] as const;
 export const LAB_TOOLS = ["fraction", "numberline", "equation", "triangle", "percent"] as const;
 export const STUDIO_MODES = ["full", "dots", "line", "places"] as const;
 export const INTEGER_STUDIO_MODES = ["full", "explorer", "addsub", "game", "simplify"] as const;

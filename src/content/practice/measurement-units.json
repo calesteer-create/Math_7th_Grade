@@ -1,0 +1,288 @@
+{
+  "lessonId": 19,
+  "revision": "u5-units-v1",
+  "exercises": [
+    {
+      "key": "unit-g-kg",
+      "sourceOrder": 1,
+      "view": {
+        "kind": "quad-fields",
+        "title": "1 · 25 g",
+        "instruction": "25 g كم kg؟",
+        "fields": [
+          {
+            "key": "answer",
+            "label": "القيمة",
+            "type": "choice",
+            "choices": [
+              "0.025 kg",
+              "0.25 kg",
+              "25 kg"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "answer": "0.025 kg"
+      },
+      "hints": [
+        "1 kg  يساوي  1000 g."
+      ],
+      "mistakes": {
+        "answer": "اقسم على 1000."
+      },
+      "solution": {
+        "steps": [
+          {
+            "title": "العلاقة",
+            "text": "1 kg يساوي 1000 g."
+          },
+          {
+            "title": "القسمة",
+            "text": "25 قسمة 1000."
+          },
+          {
+            "title": "الناتج",
+            "text": "0.025."
+          }
+        ],
+        "final": "0.025 kg"
+      }
+    },
+    {
+      "key": "unit-dm2",
+      "sourceOrder": 2,
+      "view": {
+        "kind": "quad-fields",
+        "title": "2 · 3000 dm²",
+        "instruction": "3000 dm² كم m²؟",
+        "fields": [
+          {
+            "key": "answer",
+            "label": "القيمة",
+            "type": "choice",
+            "choices": [
+              "30 متر مربع",
+              "3 متر مربع",
+              "300 متر مربع"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "answer": "30 متر مربع"
+      },
+      "hints": [
+        "1 m²  يساوي  100 dm²."
+      ],
+      "mistakes": {
+        "answer": "اقسم على 100 لا على 10."
+      },
+      "solution": {
+        "steps": [
+          {
+            "title": "العامل",
+            "text": "100."
+          },
+          {
+            "title": "القسمة",
+            "text": "3000 قسمة 100."
+          },
+          {
+            "title": "الناتج",
+            "text": "30."
+          }
+        ],
+        "final": "30 متر مربع"
+      }
+    },
+    {
+      "key": "unit-liter",
+      "sourceOrder": 3,
+      "view": {
+        "kind": "quad-fields",
+        "title": "3 · 5 L",
+        "instruction": "5 L كم cm³؟",
+        "fields": [
+          {
+            "key": "answer",
+            "label": "القيمة",
+            "type": "choice",
+            "choices": [
+              "5000 سنتيمتر مكعب",
+              "5 سنتيمتر مكعب",
+              "500 سنتيمتر مكعب"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "answer": "5000 سنتيمتر مكعب"
+      },
+      "hints": [
+        "1 L  يساوي  1000 cm³."
+      ],
+      "mistakes": {
+        "answer": "اضرب في 1000."
+      },
+      "solution": {
+        "steps": [
+          {
+            "title": "العلاقة",
+            "text": "1 L يساوي 1000 cm³."
+          },
+          {
+            "title": "الضرب",
+            "text": "5 في 1000."
+          },
+          {
+            "title": "الناتج",
+            "text": "5000."
+          }
+        ],
+        "final": "5000 سنتيمتر مكعب"
+      }
+    },
+    {
+      "key": "unit-cm",
+      "sourceOrder": 4,
+      "view": {
+        "kind": "quad-fields",
+        "title": "4 · 1 cm",
+        "instruction": "1 cm  يساوي  0.01 …",
+        "fields": [
+          {
+            "key": "answer",
+            "label": "الوحدة",
+            "type": "choice",
+            "choices": [
+              "m",
+              "km",
+              "mm"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "answer": "m"
+      },
+      "hints": [
+        "1 m  يساوي  100 cm."
+      ],
+      "mistakes": {
+        "answer": "0.01 m."
+      },
+      "solution": {
+        "steps": [
+          {
+            "title": "السلم",
+            "text": "cm ثم dm ثم m."
+          },
+          {
+            "title": "العامل",
+            "text": " قسمة 100."
+          },
+          {
+            "title": "الناتج",
+            "text": "m."
+          }
+        ],
+        "final": "m"
+      }
+    },
+    {
+      "key": "unit-min",
+      "sourceOrder": 5,
+      "view": {
+        "kind": "quad-fields",
+        "title": "5 · 34 min",
+        "instruction": "34 min  يساوي  2040 …",
+        "fields": [
+          {
+            "key": "answer",
+            "label": "الوحدة",
+            "type": "choice",
+            "choices": [
+              "s",
+              "h",
+              "يوم"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "answer": "s"
+      },
+      "hints": [
+        "الدقيقة 60 ثانية."
+      ],
+      "mistakes": {
+        "answer": "2040 ثانية."
+      },
+      "solution": {
+        "steps": [
+          {
+            "title": "العامل",
+            "text": "60."
+          },
+          {
+            "title": "الضرب",
+            "text": "34 في 60 يساوي 2040."
+          },
+          {
+            "title": "الوحدة",
+            "text": "ثانية."
+          }
+        ],
+        "final": "s"
+      }
+    },
+    {
+      "key": "unit-ton",
+      "sourceOrder": 6,
+      "view": {
+        "kind": "quad-fields",
+        "title": "6 · 5 ton",
+        "instruction": "5 ton  يساوي  5000 …",
+        "fields": [
+          {
+            "key": "answer",
+            "label": "الوحدة",
+            "type": "choice",
+            "choices": [
+              "kg",
+              "g",
+              "mg"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "answer": "kg"
+      },
+      "hints": [
+        "1 ton  يساوي  1000 kg."
+      ],
+      "mistakes": {
+        "answer": "كيلوغرام لا غرام."
+      },
+      "solution": {
+        "steps": [
+          {
+            "title": "العلاقة",
+            "text": "1 t يساوي 1000 kg."
+          },
+          {
+            "title": "الضرب",
+            "text": "5 في 1000."
+          },
+          {
+            "title": "الوحدة",
+            "text": "kg."
+          }
+        ],
+        "final": "kg"
+      }
+    }
+  ]
+}
