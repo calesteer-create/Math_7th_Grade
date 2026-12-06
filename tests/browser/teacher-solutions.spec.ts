@@ -8,12 +8,12 @@ test("Teacher area is a lesson picker, not a long narrative list", async ({ page
   await page.goto(BASE + "/teacher/");
 
   // بطاقة واحدة لكل درس منشور، والحلول نفسها لا تُعرض في هذه الصفحة.
-  await expect(page.locator("[data-teacher-lesson]")).toHaveCount(16);
+  await expect(page.locator("[data-teacher-lesson]")).toHaveCount(21);
   await expect(page.locator("[data-teacher-solution]")).toHaveCount(0);
   await expect(page.locator("details")).toHaveCount(0);
 
   // كل بطاقة درس تعرض عدد الحلول ورابط فتح صفحة الدرس.
-  await expect(page.locator("[data-teacher-lesson] a[href*=\"/teacher/\"]")).toHaveCount(16);
+  await expect(page.locator("[data-teacher-lesson] a[href*=\"/teacher/\"]")).toHaveCount(21);
   const first = page.locator("[data-teacher-lesson]").first();
   await expect(first).toContainText("حلول مصدر");
   await expect(first.locator('a[href*="/teacher/"]')).toHaveCount(1);
@@ -69,11 +69,11 @@ test("Each lesson page shows its solutions as separate cards behind tabs", async
 });
 
 test("Every published lesson has its own teacher page and unpublished lessons 404", async ({ page }) => {
-  for (const id of [1, 9, 16]) {
+  for (const id of [1, 9, 16, 17, 21]) {
     await page.goto(`${BASE}/teacher/${id}/`);
     await expect(page.locator("[data-teacher-solution]").first()).toBeVisible();
   }
-  for (const id of [17, 20]) {
+  for (const id of [22, 23]) {
     const response = await page.goto(`${BASE}/teacher/${id}/`);
     expect(response?.status()).toBe(404);
   }
